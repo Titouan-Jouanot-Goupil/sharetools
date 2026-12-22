@@ -27,6 +27,6 @@ KaTeX and Cytoscape.js are under their own MIT licences.
 - `data/`: the content, one JSON file per result and per tool (format: `docs/DATA.md`)
 - `scripts/check.mjs`: checks the content; `scripts/build.mjs`: builds the static site into `out/`
 - `server/`: the public server (contributions, reviews) and the publisher (commits and pushes)
-- `site/`: the site's templates, styles and scripts
+- `site/`: the site's templates, styles and scripts. A result's panel lists everything it rests on as a reading list (`readingList` in `lib/graph.mjs`).
 
 Commands: `npm run check`, `npm test`, `npm run build`. Dependencies: KaTeX (formulas, rendered at build time) and Cytoscape.js (the map).

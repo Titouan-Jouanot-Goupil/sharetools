@@ -93,3 +93,36 @@ test('punctuation stays with its formula', async () => {
   const { renderText } = await import('../lib/text.mjs');
   assert.match(renderText('So $x$. Then $y$ ; and $z$ or'), /class="keep">.*<\/span>\.<\/span> Then .*&nbsp;;<\/span> and /);
 });
+
+test('a card lists everything a result rests on, each after those it uses, and says when nothing comes before', async () => {
+  const { readingList } = await import('../lib/graph.mjs');
+  const { graphOf } = await import('../lib/graph.mjs');
+  const graph = graphOf({ nodes, tools });
+  for (const n of nodes) {
+    const { list } = readingList(graph, n.id);
+    const place = new Map(list.map((x, i) => [x.node.id, i]));
+    assert.ok(!place.has(n.id));
+    for (const x of list) for (const u of x.node.uses) assert.ok(place.get(u.node) < place.get(x.node.id), `${u.node} before ${x.node.id}`);
+    for (const u of n.uses) assert.ok(place.has(u.node));
+  }
+  const all = readingList(graph, 'e-irrational').list.map((x) => x.node.id);
+  assert.ok(all.includes('real-completeness') || all.length > 2);
+  assert.equal(readingList(graph, 'real-completeness').list.length, 0);
+  assert.ok(pages['en/index.html'].split('id="real-completeness"')[1].split('</article>')[0].includes(TEXTS.en.nothingBefore));
+  assert.ok(pages['fr/index.html'].split('id="e-irrational"')[1].split('</article>')[0].includes('links reading'));
+});
+
+test('a yellow result names the conjectures it depends on, first', async () => {
+  const { readingList, graphOf } = await import('../lib/graph.mjs');
+  const graph = graphOf({ nodes, tools });
+  const yellow = nodes.find((n) => graph.colour.get(n.id) === 'yellow');
+  const { conjectures } = readingList(graph, yellow.id);
+  assert.ok(conjectures.length > 0 && conjectures.every((c) => c.node.evidence === 'conjecture'));
+  for (const lang of ['fr', 'en']) {
+    const card = pages[`${lang}/index.html`].split(`id="${yellow.id}"`)[1].split('</article>')[0];
+    assert.ok(card.indexOf(TEXTS[lang].conjecturesFirst(conjectures.length)) < card.indexOf('links reading'));
+    assert.ok(card.includes(`href="#${conjectures[0].node.id}"`));
+    assert.ok(card.includes('class="show-rests"'));
+  }
+  assert.equal(readingList(graph, 'pi-normal').conjectures.length, 0);
+});

@@ -24,6 +24,8 @@
       { selector: 'edge', style: { width: 1.5, 'line-color': '#999', 'curve-style': 'bezier', 'target-arrow-shape': 'triangle', 'target-arrow-color': '#999' } },
       { selector: '.faded', style: { opacity: 0.15 } },
       { selector: 'edge.near', style: { width: 3, 'line-color': '#1f4e8c', 'target-arrow-color': '#1f4e8c', label: 'data(label)', 'font-size': 13, 'text-wrap': 'wrap', color: '#1f4e8c', 'text-background-color': '#fff', 'text-background-opacity': 0.92, 'text-background-padding': 3, 'z-index': 10 } },
+      { selector: 'edge.rest', style: { width: 3, 'line-color': '#1f4e8c', 'target-arrow-color': '#1f4e8c' } },
+      { selector: 'node.rest', style: { 'border-width': 5, 'border-color': '#1f4e8c' } },
       { selector: 'node.chosen', style: { 'border-width': 6, 'border-color': '#1f4e8c' } },
     ],
   });
@@ -39,12 +41,23 @@
   const simple = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   let matching = new Set(data.nodes.map((n) => n.id));
 
+  // The reading list shown on the map: { id, ids } while 'Show on the map' is on.
+  let reading = null;
+  const stopReading = () => { reading = null; };
+
   function paint() {
     const id = decodeURIComponent(location.hash.slice(1));
     const node = cy.getElementById(id);
     cy.batch(() => {
-      cy.elements().removeClass('faded near chosen');
-      if (node.nonempty()) {
+      cy.elements().removeClass('faded near chosen rest');
+      if (node.nonempty() && reading?.id === node.id()) {
+        const set = cy.nodes().filter((n) => reading.ids.has(n.id())).union(node);
+        const inside = set.edgesWith(set);
+        cy.elements().difference(set.union(inside)).addClass('faded');
+        set.addClass('rest');
+        inside.addClass('rest');
+        node.addClass('chosen');
+      } else if (node.nonempty()) {
         const kept = node.predecessors().union(node.successors()).union(node);
         cy.elements().difference(kept).addClass('faded');
         node.addClass('chosen').connectedEdges().addClass('near');
@@ -59,12 +72,19 @@
   function show() {
     const node = paint();
     const open = node.nonempty();
-    for (const c of cards) c.hidden = !open || c.id !== node.id();
+    for (const c of cards) {
+      c.hidden = !open || c.id !== node.id();
+      for (const b of c.querySelectorAll('.show-rests')) {
+        const on = !c.hidden && reading?.id === c.id;
+        b.setAttribute('aria-pressed', String(on));
+        b.nextElementSibling.hidden = !on;
+      }
+    }
     $('close').hidden = !open;
     document.body.classList.toggle('open', open);
     cy.resize();
     if (!open) return;
-    look(node.closedNeighborhood(), node);
+    look(reading ? cy.nodes().filter((n) => reading.ids.has(n.id())).union(node) : node.closedNeighborhood(), node);
     const card = $(node.id());
     card.focus({ preventScroll: true });
     if (card.getBoundingClientRect().top < 0 || card.getBoundingClientRect().top > innerHeight * 0.8) card.scrollIntoView({ block: 'start' });
@@ -80,6 +100,7 @@
       if (!li.hidden) matching.add(li.querySelector('a').hash.slice(1));
     }
     $('none').hidden = matching.size > 0;
+    stopReading();
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     show();
     const found = cy.nodes().filter((n) => matching.has(n.id()));
@@ -88,7 +109,21 @@
 
   cy.on('tap', 'node', (e) => { location.hash = e.target.id(); });
   $('fit').addEventListener('click', () => look(cy.elements()));
-  $('close').addEventListener('click', () => { history.pushState(null, '', location.pathname + location.search); show(); });
+  for (const b of document.querySelectorAll('.show-rests')) {
+    b.addEventListener('click', () => {
+      const id = b.closest('.card').id;
+      reading = reading?.id === id ? null : { id, ids: new Set(b.dataset.ids.split(' ')) };
+      show();
+    });
+  }
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !reading) return;
+    const button = document.querySelector(`[id="${reading.id}"] .show-rests`);
+    stopReading();
+    show();
+    button?.focus({ preventScroll: true });
+  });
+  $('close').addEventListener('click', () => { stopReading(); history.pushState(null, '', location.pathname + location.search); show(); });
   $('search').addEventListener('input', filter);
   $('area').addEventListener('change', filter);
   $('tool').addEventListener('change', filter);
@@ -97,8 +132,8 @@
     const first = items.find((li) => !li.hidden);
     if (first && $('search').value) location.hash = first.querySelector('a').hash;
   });
-  addEventListener('hashchange', show);
-  addEventListener('popstate', show);
+  addEventListener('hashchange', () => { stopReading(); show(); });
+  addEventListener('popstate', () => { stopReading(); show(); });
   // Start at the top, at a readable size.
   look(cy.elements(), cy.nodes().first(), false);
   if (cy.zoom() === READABLE) {

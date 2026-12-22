@@ -17,7 +17,9 @@ const pages = Object.fromEntries(await Promise.all(files.filter((f) => f.endsWit
 const ids = (html) => new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
 
 test('the pages exist, with every result and tool', () => {
-  assert.deepEqual(Object.keys(pages).sort(), ['en/index.html', 'en/tools.html', 'fr/index.html', 'fr/tools.html', 'index.html']);
+  assert.deepEqual(Object.keys(pages).sort(), [
+    ...['en', 'fr'].flatMap((l) => ['contribute', 'contributions', 'index', 'review', 'tools'].map((p) => `${l}/${p}.html`)), 'index.html',
+  ]);
   for (const lang of ['fr', 'en']) {
     for (const n of nodes) {
       assert.ok(ids(pages[`${lang}/index.html`]).has(n.id));
@@ -36,7 +38,8 @@ test('every internal link and asset leads somewhere, no asset comes from elsewhe
       const [file, hash] = target.split('#');
       const full = file ? path.posix.join(path.posix.dirname(page), file) : page;
       assert.ok(files.includes(full), `${page}: ${target}`);
-      if (hash) assert.ok(ids(pages[full]).has(hash), `${page}: ${target}`);
+      if (hash?.startsWith('edit=')) assert.ok(nodes.some((n) => `edit=${n.id}` === hash));
+      else if (hash) assert.ok(ids(pages[full]).has(hash), `${page}: ${target}`);
     }
   }
 });
@@ -50,6 +53,13 @@ test('tools are sorted by number of uses', () => {
   const counts = [...pages['en/tools.html'].matchAll(/Used (once|(\d+) times)/g)].map((m) => Number(m[2] ?? 1));
   assert.deepEqual(counts, [...counts].sort((a, b) => b - a));
   assert.equal(counts.reduce((a, b) => a + b), nodes.flatMap((n) => n.uses.flatMap((u) => u.tools)).length);
+});
+
+test('a verified contribution says who wrote it and when it was verified', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'site-'));
+  await build(await dataFolder([node('one', { contribution: { by: 'Ada <b>', verified: '2026-12-22' } })]), dir);
+  const html = await readFile(path.join(dir, 'fr/index.html'), 'utf8');
+  assert.match(html, /class="banner ok">Contribution vérifiée · proposée par Ada &#60;b&#62; · vérifiée le 2026-12-22</);
 });
 
 test('both languages have the same interface texts', () => {

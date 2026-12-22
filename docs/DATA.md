@@ -19,7 +19,7 @@ One file per tool or trick, `data/tools/<id>.json`: `id`, `name` and optionally 
 
 1. `conjecture` → red.
 2. `conditional`, or a used result is yellow or red → yellow.
-3. `machine` → green.
+3. `machine`, or a used result is green → green.
 4. `peer` → white.
 
 ## Checks

@@ -7,7 +7,7 @@ First version: about 50 results of first- and second-year university analysis, p
 | Colour | Meaning |
 |---|---|
 | White | Proved, and the proof is published and reviewed (article or reference book) |
-| Green | Proved and checked by a machine, resting on proved results, not yet peer-reviewed |
+| Green | Proved and checked by a machine, not yet peer-reviewed; or resting on such a result |
 | Yellow | Would be proved if a result it rests on were proved |
 | Red | Conjecture: no proof, strong belief that it is true |
 

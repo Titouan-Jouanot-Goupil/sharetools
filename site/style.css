@@ -31,11 +31,12 @@ button { cursor: pointer; }
 .maths { overflow-x: auto; overflow-y: hidden; }
 .statement { padding: .5rem .8rem; border-left: 3px solid var(--text); }
 .katex { font-size: 1.08em; }
+.keep { white-space: nowrap; }
 .links, .sources { margin: 0; padding-left: 1.1rem; }
 .links li { margin-bottom: .6rem; }
 .links p { margin: .15rem 0 0; }
 .tools { margin: .2rem 0; }
-.tool { display: inline-flex; align-items: center; min-height: 32px; margin: .1rem 0; padding: 0 .6rem; border: 1px solid var(--link); border-radius: 1rem; font-size: .92rem; text-decoration: none; }
+.tool { display: inline-flex; align-items: center; min-height: 32px; margin: .1rem 0; padding: 0 .6rem; gap: .5rem; border: 1px solid var(--link); border-radius: 1rem; font-size: .92rem; text-decoration: none; }
 .index { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
 .index .tool { min-height: 44px; }
 .mark { display: inline-block; width: 1.05em; height: .8em; margin-right: .45em; border: 2px solid #333; border-radius: 3px; vertical-align: -.05em; flex: none; }

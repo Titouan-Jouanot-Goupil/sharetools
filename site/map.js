@@ -28,7 +28,14 @@
     ],
   });
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const go = (options) => (still ? (cy.fit(options.fit.eles, options.fit.padding)) : cy.animate(options, { duration: 350 }));
+  // Show these results; when they do not all fit at a readable size, centre on one of them.
+  const READABLE = 0.7;
+  function look(eles, centre, animate = true) {
+    const box = eles.boundingBox();
+    const zoom = Math.min((cy.width() - 40) / box.w, (cy.height() - 40) / box.h, 1.2);
+    const view = !centre || zoom >= READABLE ? { zoom, center: { eles } } : { zoom: READABLE, center: { eles: centre } };
+    if (still || !animate) { cy.zoom(view.zoom); cy.center(view.center.eles); } else cy.animate(view, { duration: 350 });
+  }
   const simple = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   let matching = new Set(data.nodes.map((n) => n.id));
 
@@ -57,7 +64,7 @@
     document.body.classList.toggle('open', open);
     cy.resize();
     if (!open) return;
-    go({ fit: { eles: node.closedNeighborhood(), padding: 30 } });
+    look(node.closedNeighborhood(), node);
     const card = $(node.id());
     card.focus({ preventScroll: true });
     if (card.getBoundingClientRect().top < 0 || card.getBoundingClientRect().top > innerHeight * 0.8) card.scrollIntoView({ block: 'start' });
@@ -76,11 +83,11 @@
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     show();
     const found = cy.nodes().filter((n) => matching.has(n.id()));
-    if (found.nonempty()) go({ fit: { eles: found, padding: 30 } });
+    if (found.nonempty()) look(found, found.first());
   }
 
   cy.on('tap', 'node', (e) => { location.hash = e.target.id(); });
-  $('fit').addEventListener('click', () => go({ fit: { eles: cy.elements(), padding: 20 } }));
+  $('fit').addEventListener('click', () => look(cy.elements()));
   $('close').addEventListener('click', () => { history.pushState(null, '', location.pathname + location.search); show(); });
   $('search').addEventListener('input', filter);
   $('area').addEventListener('change', filter);
@@ -92,6 +99,11 @@
   });
   addEventListener('hashchange', show);
   addEventListener('popstate', show);
-  cy.fit(cy.elements(), 20);
+  // Start at the top, at a readable size.
+  look(cy.elements(), cy.nodes().first(), false);
+  if (cy.zoom() === READABLE) {
+    const box = cy.elements().boundingBox();
+    cy.pan({ x: cy.width() / 2 - READABLE * (box.x1 + box.w / 2), y: 15 - READABLE * box.y1 });
+  }
   show();
 })();

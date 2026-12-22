@@ -72,3 +72,8 @@ test('a site of 60 results and one of 1 build', async () => {
     assert.equal(result.results, list.length);
   }
 });
+
+test('punctuation stays with its formula', async () => {
+  const { renderText } = await import('../lib/text.mjs');
+  assert.match(renderText('So $x$. Then $y$ ; and $z$ or'), /class="keep">.*<\/span>\.<\/span> Then .*&nbsp;;<\/span> and /);
+});

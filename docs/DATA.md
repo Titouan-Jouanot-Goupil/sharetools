@@ -12,6 +12,7 @@ One file per result, `data/nodes/<id>.json`. Copy `monotone-convergence.json` as
 | `evidence` | `peer` (reviewed proof), `machine` (proof checked by a proof assistant, no peer review yet), `conditional` (proof that assumes an unproved result), `conjecture` |
 | `sources` | at least one `{"title", "url", "kind"}`; `kind`: `article`, `book`, `encyclopedia` or `formal`. The author of the file opened the page and it states this result |
 | `uses` | the results the proof rests on: `{"node": id, "tools": [ids of data/tools], "how": {"fr", "en"}}`. At least one tool; `how` is one sentence saying what the used result brings. A result needed only to state this one (a conjecture has no proof) uses the tool `needed-by-statement` |
+| `contribution` | only for a contribution from the site, written by the publisher: `{"by": names, "verified": date}` |
 
 One file per tool or trick, `data/tools/<id>.json`: `id`, `name` and optionally `description` (`{"fr", "en"}`). Reuse a tool before adding one.
 

@@ -29,7 +29,7 @@ ${scripts.map((s) => `<script src="../assets/${s}" defer></script>`).join('\n')}
 <body>
 <header class="top">
 <a class="brand" href="index.html">${esc(t.name)}</a>
-<nav><a href="index.html"${current('index.html')}>${esc(t.map)}</a><a href="tools.html"${current('tools.html')}>${esc(t.tools)}</a><a href="../${other}/${page}" lang="${other}" hreflang="${other}" data-keep-hash>${esc(t.other)}</a></nav>
+<nav><a href="index.html"${current('index.html')}>${esc(t.map)}</a><a href="tools.html"${current('tools.html')}>${esc(t.tools)}</a><a href="contributions.html"${current('contributions.html')}>${esc(t.contributions)}</a><a href="contribute.html"${current('contribute.html')}>${esc(t.contribute)}</a><a href="../${other}/${page}" lang="${other}" hreflang="${other}" data-keep-hash>${esc(t.other)}</a></nav>
 </header>
 <main>
 ${body}
@@ -43,21 +43,24 @@ function toolLinks(ids, graph, lang) {
   return ids.map((id) => `<a class="tool" href="tools.html#${id}">${renderText(graph.tool.get(id).name[lang])}</a>`).join(' ');
 }
 
-function card(node, graph, lang) {
+/** `page`: where the map is, when the card is shown on another page. */
+export function card(node, graph, lang, page = '') {
   const t = TEXTS[lang];
-  const link = (n) => `<a href="#${n.id}">${renderText(n.title[lang])}</a>`;
+  const link = (n) => `<a href="${page}#${n.id}">${renderText(n.title[lang])}</a>`;
   const rests = node.uses.map((u) => `<li>${link(graph.node.get(u.node))}<div class="tools">${toolLinks(u.tools, graph, lang)}</div><p>${renderText(u.how[lang])}</p></li>`);
   const leads = graph.usedBy.get(node.id).map(({ from, use }) => `<li>${link(from)}<div class="tools">${toolLinks(use.tools, graph, lang)}</div></li>`);
   const list = (items) => (items.length ? `<ul class="links">${items.join('')}</ul>` : `<p class="muted">${esc(t.nothing)}</p>`);
   const colour = graph.colour.get(node.id);
   return `<article class="card" id="${node.id}" tabindex="-1">
 <h2>${renderText(node.title[lang])}</h2>
+${node.contribution ? `<p class="banner ok">${esc(t.verifiedBy(node.contribution.by, node.contribution.verified))}</p>` : ''}
 <p class="facts">${mark(colour, t)} · ${esc(t.kinds[node.kind])} · ${esc(t.areas[node.area])} · ${esc(t.levels[node.level])}</p>
 <h3>${esc(t.statement)}</h3><div class="maths statement">${renderText(node.statement[lang])}</div>
 <h3>${esc(node.kind === 'conjecture' ? t.belief : t.idea)}</h3><div class="maths">${renderText(node.proof_idea[lang])}</div>
 <h3>${esc(t.rests)}</h3>${list(rests)}
 <h3>${esc(t.leads)}</h3>${list(leads)}
-<h3>${esc(t.sources)}</h3><ul class="sources">${node.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ul>
+<h3>${esc(t.sources)}</h3><ul class="sources">${node.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener nofollow ugc">${esc(s.title)}</a></li>`).join('')}</ul>
+${page ? '' : `<p><a href="contribute.html#edit=${node.id}">${esc(t.change)}</a></p>`}
 </article>`;
 }
 
@@ -105,6 +108,74 @@ ${sorted.map((x) => `<section class="tool-section" id="${x.id}"><h2>${renderText
 <p class="muted">${esc(uses.get(x.id).length ? t.used(uses.get(x.id).length) : t.unused)}</p>
 <ul class="links">${uses.get(x.id).map((u) => `<li>${link(u.from)} → ${link(u.to)}<p>${renderText(u.how[lang])}</p></li>`).join('')}</ul></section>`).join('\n')}`;
   return layout({ lang, page: 'tools.html', title: `${t.name} · ${t.tools}`, body, scripts: ['common.js'] });
+}
+
+/** The strings a script needs, as data. */
+const data = (id, value) => `<script type="application/json" id="${id}">${JSON.stringify(value).replace(/</g, '\\u003c')}</script>`;
+const strings = (lang, names) => Object.fromEntries(names.map((n) => [n, TEXTS[lang][n]]));
+
+export function contributionsPage(lang) {
+  const t = TEXTS[lang];
+  const body = `<h1>${esc(t.contributions)}</h1>
+<p>${esc(t.contributionsIntro)}</p>
+<p><a class="action" href="contribute.html">${esc(t.contribute)}</a> <a href="review.html">${esc(t.review)}</a></p>
+<div id="items" aria-live="polite"></div>
+${data('strings', strings(lang, ['pending', 'verified', 'published', 'isChange', 'empty', 'offline', 'seen']))}
+<template id="by" data-anonymous="${esc(t.byName('', '%d'))}" data-named="${esc(t.byName('%n', '%d'))}"></template>`;
+  return layout({ lang, page: 'contributions.html', title: `${t.name} · ${t.contributions}`, body, scripts: ['common.js', 'contributions.js'] });
+}
+
+export function contributePage(graph, lang) {
+  const t = TEXTS[lang];
+  const other = lang === 'fr' ? 'en' : 'fr';
+  const options = (o) => Object.entries(o).map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('');
+  const sorted = (items, key) => items.map((x) => [x.id, plain(x[key][lang])]).sort((a, b) => a[1].localeCompare(b[1], lang));
+  const { axiom, ...kinds } = t.kinds;
+  const area = (id, label, rows, help = '', l = lang, required = true) => `<label for="${id}">${esc(label)}</label>${help ? `<p class="muted small" id="${id}-help">${esc(help)}</p>` : ''}<textarea id="${id}" rows="${rows}" lang="${l}"${required ? ' required' : ''}${help ? ` aria-describedby="${id}-help"` : ''}></textarea>`;
+  const body = `<h1 id="heading">${esc(t.contribute)}</h1>
+<p id="offline" class="banner" hidden>${esc(t.offline)}</p>
+<p>${esc(t.formIntro)}</p>
+<form id="form" class="wide" novalidate>
+<label for="title">${esc(t.title)}</label><input id="title" lang="${lang}" maxlength="200" required>
+<div class="row"><label>${esc(t.kind)}<select id="kind">${options({ ...kinds, axiom })}</select></label>
+<label>${esc(t.area)}<select id="area">${options(t.areas)}</select></label>
+<label>${esc(t.level)}<select id="level">${options(t.levels)}</select></label>
+<label>${esc(t.evidence)}<select id="evidence">${options(t.evidences)}</select></label></div>
+${area('statement', t.statement, 4, t.statementHelp)}
+${area('proof_idea', t.idea, 6, t.ideaHelp)}
+<fieldset><legend>${esc(t.rests)}</legend><p class="muted small">${esc(t.linkHelp)}</p><div id="uses"></div><button type="button" id="add-use">${esc(t.addLink)}</button></fieldset>
+<fieldset><legend>${esc(t.newTool)}</legend><div id="new-tools"></div><button type="button" id="add-tool">${esc(t.addTool)}</button></fieldset>
+<fieldset><legend>${esc(t.sources)}</legend><div id="sources"></div><button type="button" id="add-source">${esc(t.addSource)}</button></fieldset>
+<details id="translation"><summary>${esc(t.translation)}</summary>
+<label for="other-title">${esc(t.other_name)}</label><input id="other-title" lang="${other}" maxlength="200">
+${area('other-statement', t.other_statement, 4, '', other, false)}
+${area('other-proof_idea', t.other_idea, 6, '', other, false)}</details>
+<div id="about-you"><label for="author">${esc(t.author)}</label><input id="author" maxlength="60" autocomplete="name">
+<label class="check"><input type="checkbox" id="consent"> ${esc(t.consent)}</label></div>
+<div class="actions"><button type="button" id="preview">${esc(t.preview)}</button><button type="submit" id="send" class="main">${esc(t.send)}</button>
+<span id="review-actions" hidden><button type="button" id="verify" class="main">${esc(t.verify)}</button> <button type="button" id="refuse">${esc(t.refuse)}</button><label for="note">${esc(t.refuseNote)}</label><input id="note" maxlength="500"></span></div>
+<div id="result" role="status"></div>
+</form>
+<div id="shown" class="shown"></div>
+<template id="use"><div class="item"><label>${esc(t.link)}<select class="node" required><option value=""></option>${sorted(graph.nodes, 'title').map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label>
+<details open><summary>${esc(t.tools)}</summary><div class="checks">${sorted(graph.tools, 'name').map(([v, l]) => `<label class="check"><input type="checkbox" value="${v}"> ${esc(l)}</label>`).join('')}</div></details>
+<label>${esc(t.how)}<input class="how" lang="${lang}" maxlength="500" required></label><label>${esc(t.otherHow)}<input class="other-how" lang="${other}" maxlength="500"></label>
+<button type="button" class="remove">${esc(t.remove)}</button></div></template>
+<template id="source"><div class="item row"><label>${esc(t.sourceTitle)}<input class="title" maxlength="200" required></label><label>${esc(t.sourceUrl)}<input class="url" type="url" maxlength="500" placeholder="https://" required></label>
+<label>${esc(t.sourceKind)}<select class="kind">${options(t.sourceKinds)}</select></label><button type="button" class="remove">${esc(t.remove)}</button></div></template>
+<template id="new-tool"><div class="item row"><label>${esc(t.toolName)}<input class="name" lang="${lang}" maxlength="100" required></label><label>${esc(t.otherToolName)}<input class="other-name" lang="${other}" maxlength="100"></label><button type="button" class="remove">${esc(t.remove)}</button></div></template>
+${data('strings', strings(lang, ['change', 'review', 'sent', 'seeAll', 'problems', 'failed', 'verifyDone', 'refuseDone', 'sure']))}`;
+  return layout({ lang, page: 'contribute.html', title: `${t.name} · ${t.contribute}`, body, scripts: ['common.js', 'contribute.js'] });
+}
+
+export function reviewPage(lang) {
+  const t = TEXTS[lang];
+  const body = `<h1>${esc(t.review)}</h1>
+<p>${esc(t.reviewIntro)}</p>
+<form id="enter" class="wide"><label for="token">${esc(t.token)}</label><input id="token" type="password" autocomplete="current-password" required><button type="submit">${esc(t.enter)}</button></form>
+<p id="message" role="status"></p><ul id="waiting" class="links"></ul>
+${data('strings', strings(lang, ['open', 'nothingToReview', 'failed', 'isChange', 'verified']))}`;
+  return layout({ lang, page: 'review.html', title: `${t.name} · ${t.review}`, body, scripts: ['common.js', 'review.js'] });
 }
 
 export const startPage = () => `<!doctype html>

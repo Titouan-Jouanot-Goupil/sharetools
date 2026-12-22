@@ -1,0 +1,54 @@
+# Hosting ShareTools with contributions
+
+```
+visitor ── web ──> database (volume `db`)          reviewer ── web ──> "verified"
+                                                                           │
+             GitHub <── commit, push ── publisher <────────────────────────┘
+                                            └──> the site (volume `site`) ──> web
+```
+
+- `web` is public. It has no key and cannot write to the repository or to the site.
+- `publisher` has the key and opens no port. For each verified contribution it writes the `data/` files, checks the whole content, commits, pushes, and rebuilds the site. A contribution that no longer fits (the result changed meanwhile) goes back to the reviewers with the reason. A push that fails is tried again. It never forces, and keeps what you push by hand.
+- The database is the only copy of contributions that are not published: back up the volume `db`.
+
+## First start
+
+1. `cp .env.example .env` and set `BASE_PATH` and `REPO_URL`.
+2. Create the reviewers file and the first reviewer. The token is shown once:
+   ```
+   mkdir -p secrets && touch secrets/reviewers
+   docker compose build
+   docker compose run --rm --no-deps --user "$(id -u):$(id -g)" -v "$PWD/secrets:/secrets" web node scripts/reviewer.mjs add YOUR_NAME
+   docker compose up -d
+   ```
+3. Create the key of the public repository, and give it only to that repository (GitHub: Settings, Deploy keys, Add, tick **Allow write access**):
+   ```
+   ssh-keygen -t ed25519 -N "" -C sharetools-publisher -f secrets/deploy_key
+   chmod 644 secrets/deploy_key
+   cat secrets/deploy_key.pub
+   ```
+   The container's user must be able to read the key; keep the folder closed: `chmod 700 secrets`.
+4. `docker compose --profile publish up -d`, then `docker compose logs -f publisher`: `site built from ...` means it reached the repository.
+
+If the branch is protected, allow this deploy key to bypass the rule, or set `REPO_BRANCH` to another branch and merge it yourself.
+
+## nginx
+
+```
+location /sharetools/ {
+    proxy_pass http://127.0.0.1:3040;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    client_max_body_size 64k;
+}
+```
+
+`web` trusts the last address of `X-Forwarded-For` for its limits (10 contributions an hour per address): keep its port closed to the internet.
+
+## Reviewing
+
+Open `/fr/review.html` or `/en/review.html` with a token. Check the mathematics, complete the missing language, then **Verify and publish**. `node scripts/reviewer.mjs remove NAME` takes a token away at once.
+
+## For MathsEditor
+
+`graph.json` holds every result and tool and can be read from any site. `POST /api/contributions` (JSON, no account) accepts a contribution from any site too: it only adds to the reviewers' list.

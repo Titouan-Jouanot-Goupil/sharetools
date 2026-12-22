@@ -1,0 +1,39 @@
+{
+  "id": "positive-series-comparison",
+  "kind": "theorem",
+  "area": "series",
+  "level": "L1",
+  "title": {
+    "fr": "Comparaison des séries à termes positifs",
+    "en": "Comparison test for non-negative series"
+  },
+  "statement": {
+    "fr": "Si $0\\le u_n\\le v_n$ à partir d'un certain rang et si $\\sum v_n$ converge, alors $\\sum u_n$ converge. Si $\\sum u_n$ diverge, alors $\\sum v_n$ diverge.",
+    "en": "If $0\\le u_n\\le v_n$ from some rank on and $\\sum v_n$ converges, then $\\sum u_n$ converges. If $\\sum u_n$ diverges, then $\\sum v_n$ diverges."
+  },
+  "proof_idea": {
+    "fr": "Les sommes partielles d'une série à termes positifs sont croissantes : la série converge exactement quand elles sont majorées. Celles de $\\sum u_n$ sont majorées par la somme de $\\sum v_n$, à une constante près. Le second énoncé est la contraposée.",
+    "en": "The partial sums of a series with non-negative terms are increasing: the series converges exactly when they are bounded above. Those of $\\sum u_n$ are bounded by the sum of $\\sum v_n$, up to a constant. The second statement is the contrapositive."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Direct comparison test (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Direct_comparison_test",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "monotone-convergence",
+      "tools": [
+        "monotone-bounded",
+        "comparison"
+      ],
+      "how": {
+        "fr": "Les sommes partielles sont croissantes et majorées, donc convergent.",
+        "en": "The partial sums are increasing and bounded above, so they converge."
+      }
+    }
+  ]
+}

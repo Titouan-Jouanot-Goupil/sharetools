@@ -1,0 +1,79 @@
+import assert from 'node:assert/strict';
+import { mkdtemp, readdir, readFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import { layers, loadGraph } from '../lib/graph.mjs';
+import { positions } from '../lib/layout.mjs';
+import { build } from '../scripts/build.mjs';
+import { TEXTS } from '../site/texts.mjs';
+import { dataFolder, node, use } from './helpers.mjs';
+
+const out = await mkdtemp(path.join(tmpdir(), 'site-'));
+await build('data', out);
+const { nodes, tools } = await loadGraph('data');
+const files = (await readdir(out, { recursive: true })).map((f) => f.split(path.sep).join('/'));
+const pages = Object.fromEntries(await Promise.all(files.filter((f) => f.endsWith('.html')).map(async (f) => [f, await readFile(path.join(out, f), 'utf8')])));
+const ids = (html) => new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+
+test('the pages exist, with every result and tool', () => {
+  assert.deepEqual(Object.keys(pages).sort(), ['en/index.html', 'en/tools.html', 'fr/index.html', 'fr/tools.html', 'index.html']);
+  for (const lang of ['fr', 'en']) {
+    for (const n of nodes) {
+      assert.ok(ids(pages[`${lang}/index.html`]).has(n.id));
+      assert.ok(pages[`${lang}/index.html`].includes(`<a href="#${n.id}"><span class="mark`), `${n.id} is in the plain list`);
+    }
+    for (const t of tools) assert.ok(ids(pages[`${lang}/tools.html`]).has(t.id));
+  }
+});
+
+test('every internal link and asset leads somewhere, no asset comes from elsewhere', () => {
+  for (const [page, html] of Object.entries(pages)) {
+    assert.doesNotMatch(html, /<(?:script|img|link)[^>]+(?:src|href)="(?:https?:|\/)/);
+    assert.doesNotMatch(html, /<script(?![^>]*(?:src=|application\/json))/, 'no inline script');
+    for (const [, target] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      if (target.startsWith('https://')) continue;
+      const [file, hash] = target.split('#');
+      const full = file ? path.posix.join(path.posix.dirname(page), file) : page;
+      assert.ok(files.includes(full), `${page}: ${target}`);
+      if (hash) assert.ok(ids(pages[full]).has(hash), `${page}: ${target}`);
+    }
+  }
+});
+
+test('a card shows its links with their tools', () => {
+  const card = pages['fr/index.html'].split('id="wallis-integrals"')[1].split('</article>')[0];
+  assert.ok(card.includes('href="#integration-by-parts"') && card.includes('tools.html#recurrence-relation') && card.includes('href="#stirling-formula"'));
+});
+
+test('tools are sorted by number of uses', () => {
+  const counts = [...pages['en/tools.html'].matchAll(/Used (once|(\d+) times)/g)].map((m) => Number(m[2] ?? 1));
+  assert.deepEqual(counts, [...counts].sort((a, b) => b - a));
+  assert.equal(counts.reduce((a, b) => a + b), nodes.flatMap((n) => n.uses.flatMap((u) => u.tools)).length);
+});
+
+test('both languages have the same interface texts', () => {
+  const keys = (o) => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' && !Array.isArray(v) ? keys(v).map((x) => `${k}.${x}`) : [k]));
+  assert.deepEqual(keys(TEXTS.fr), keys(TEXTS.en));
+});
+
+test('the positions respect the layers, never overlap and are stable', () => {
+  const at = positions(nodes);
+  assert.deepEqual(at, positions([...nodes].reverse()));
+  assert.equal(new Set([...at.values()].map((p) => `${p.x},${p.y}`)).size, nodes.length);
+  for (const n of nodes) for (const u of n.uses) assert.ok(at.get(u.node).y < at.get(n.id).y, `${u.node} above ${n.id}`);
+  assert.equal(layers(nodes).size, nodes.length);
+});
+
+test('a site of 60 results and one of 1 build', async () => {
+  const many = Array.from({ length: 60 }, (_, i) => node(`r${i}`, { uses: i < 3 ? [] : [use(`r${i % 3}`), use(`r${i - 1}`)].slice(0, i % 3 === (i - 1) ? 1 : 2) }));
+  for (const list of [many, [node('one')]]) {
+    const result = await build(await dataFolder(list), await mkdtemp(path.join(tmpdir(), 'site-')));
+    assert.equal(result.results, list.length);
+  }
+});
+
+test('punctuation stays with its formula', async () => {
+  const { renderText } = await import('../lib/text.mjs');
+  assert.match(renderText('So $x$. Then $y$ ; and $z$ or'), /class="keep">.*<\/span>\.<\/span> Then .*&nbsp;;<\/span> and /);
+});

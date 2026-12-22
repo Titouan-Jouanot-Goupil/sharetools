@@ -1,0 +1,59 @@
+{
+  "id": "stirling-formula",
+  "kind": "calculation",
+  "area": "integrals",
+  "level": "L2",
+  "title": {
+    "fr": "Formule de Stirling",
+    "en": "Stirling's formula"
+  },
+  "statement": {
+    "fr": "$n!\\sim\\sqrt{2\\pi n}\\left(\\frac ne\\right)^n$ quand $n\\to+\\infty$.",
+    "en": "$n!\\sim\\sqrt{2\\pi n}\\left(\\frac ne\\right)^n$ as $n\\to+\\infty$."
+  },
+  "proof_idea": {
+    "fr": "On pose $u_n=\\ln\\frac{n!\\,e^n}{n^n\\sqrt n}$. Un développement limité donne $u_{n+1}-u_n=O\\left(\\frac1{n^2}\\right)$ : la série des différences converge, donc $u_n$ aussi, et $n!\\sim C\\sqrt n\\left(\\frac ne\\right)^n$ avec $C>0$. En reportant dans l'expression de $W_{2n}$ avec des factorielles et en comparant à $\\sqrt{\\frac\\pi{4n}}$, on trouve $C=\\sqrt{2\\pi}$.",
+    "en": "Let $u_n=\\ln\\frac{n!\\,e^n}{n^n\\sqrt n}$. An asymptotic expansion gives $u_{n+1}-u_n=O\\left(\\frac1{n^2}\\right)$: the series of differences converges, so $u_n$ does too, and $n!\\sim C\\sqrt n\\left(\\frac ne\\right)^n$ with $C>0$. Substituting into the expression of $W_{2n}$ with factorials and comparing with $\\sqrt{\\frac\\pi{4n}}$ gives $C=\\sqrt{2\\pi}$."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Stirling's approximation (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Stirling's_approximation",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "wallis-integrals",
+      "tools": [
+        "comparison"
+      ],
+      "how": {
+        "fr": "Leur équivalent, écrit avec des factorielles, donne la constante $\\sqrt{2\\pi}$.",
+        "en": "Their equivalent, written with factorials, gives the constant $\\sqrt{2\\pi}$."
+      }
+    },
+    {
+      "node": "riemann-series",
+      "tools": [
+        "telescoping",
+        "comparison"
+      ],
+      "how": {
+        "fr": "$\\sum\\frac1{n^2}$ converge, donc la série des différences $u_{n+1}-u_n$ aussi.",
+        "en": "$\\sum\\frac1{n^2}$ converges, so the series of differences $u_{n+1}-u_n$ does too."
+      }
+    },
+    {
+      "node": "absolute-convergence",
+      "tools": [
+        "comparison"
+      ],
+      "how": {
+        "fr": "Les différences n'ont pas de signe imposé : on passe par leur valeur absolue.",
+        "en": "The differences have no prescribed sign: go through their absolute value."
+      }
+    }
+  ]
+}

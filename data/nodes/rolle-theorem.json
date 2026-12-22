@@ -1,0 +1,38 @@
+{
+  "id": "rolle-theorem",
+  "kind": "theorem",
+  "area": "functions",
+  "level": "L1",
+  "title": {
+    "fr": "Théorème de Rolle",
+    "en": "Rolle's theorem"
+  },
+  "statement": {
+    "fr": "Soit $f:[a,b]\\to\\mathbb{R}$, avec $a<b$, continue sur $[a,b]$ et dérivable sur $]a,b[$. Si $f(a)=f(b)$, il existe $c\\in{]a,b[}$ tel que $f'(c)=0$.",
+    "en": "Let $f:[a,b]\\to\\mathbb{R}$, with $a<b$, be continuous on $[a,b]$ and differentiable on $(a,b)$. If $f(a)=f(b)$, there is $c\\in(a,b)$ with $f'(c)=0$."
+  },
+  "proof_idea": {
+    "fr": "La fonction atteint son maximum et son minimum. Si les deux sont atteints aux bornes, $f$ est constante. Sinon l'un d'eux est atteint en un point $c$ intérieur, où les taux d'accroissement changent de signe de part et d'autre : la dérivée y est nulle.",
+    "en": "The function attains its maximum and its minimum. If both are attained at the ends, $f$ is constant. Otherwise one of them is attained at an interior point $c$, where the difference quotients change sign from one side to the other: the derivative is zero there."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Rolle's theorem (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Rolle's_theorem",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "extreme-value-theorem",
+      "tools": [
+        "bounding"
+      ],
+      "how": {
+        "fr": "Il fournit le point où $f$ est extrémale.",
+        "en": "It gives the point where $f$ is extremal."
+      }
+    }
+  ]
+}

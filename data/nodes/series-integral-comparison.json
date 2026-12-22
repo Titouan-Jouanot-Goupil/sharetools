@@ -1,0 +1,49 @@
+{
+  "id": "series-integral-comparison",
+  "kind": "theorem",
+  "area": "series",
+  "level": "L1",
+  "title": {
+    "fr": "Comparaison série-intégrale",
+    "en": "Integral test"
+  },
+  "statement": {
+    "fr": "Soit $f:[1,+\\infty[\\,\\to\\mathbb{R}$ continue, positive et décroissante. Pour tout $n\\ge2$, $\\int_n^{n+1}f\\le f(n)\\le\\int_{n-1}^nf$. La série $\\sum f(n)$ converge si et seulement si $\\int_1^{+\\infty}f$ converge.",
+    "en": "Let $f:[1,+\\infty)\\to\\mathbb{R}$ be continuous, non-negative and decreasing. For every $n\\ge2$, $\\int_n^{n+1}f\\le f(n)\\le\\int_{n-1}^nf$. The series $\\sum f(n)$ converges if and only if $\\int_1^{+\\infty}f$ converges."
+  },
+  "proof_idea": {
+    "fr": "Sur $[n,n+1]$, $f(n+1)\\le f\\le f(n)$ : en intégrant on obtient l'encadrement. En sommant, les sommes partielles de la série et les intégrales $\\int_1^Nf$ sont majorées en même temps. Comme les deux croissent, elles convergent en même temps.",
+    "en": "On $[n,n+1]$, $f(n+1)\\le f\\le f(n)$: integrating gives the bracketing. Summing, the partial sums of the series and the integrals $\\int_1^Nf$ are bounded together. Since both increase, they converge together."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Integral test for convergence (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Integral_test_for_convergence",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "monotone-convergence",
+      "tools": [
+        "monotone-bounded",
+        "bounding"
+      ],
+      "how": {
+        "fr": "Les sommes et les intégrales partielles croissent : elles convergent dès qu'elles sont majorées.",
+        "en": "The partial sums and integrals increase: they converge as soon as they are bounded."
+      }
+    },
+    {
+      "node": "continuous-implies-integrable",
+      "tools": [
+        "needed-by-statement"
+      ],
+      "how": {
+        "fr": "Les intégrales de $f$ existent.",
+        "en": "The integrals of $f$ exist."
+      }
+    }
+  ]
+}

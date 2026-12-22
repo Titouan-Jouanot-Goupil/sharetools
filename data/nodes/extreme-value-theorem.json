@@ -1,0 +1,48 @@
+{
+  "id": "extreme-value-theorem",
+  "kind": "theorem",
+  "area": "functions",
+  "level": "L1",
+  "title": {
+    "fr": "Théorème des bornes atteintes",
+    "en": "Extreme value theorem"
+  },
+  "statement": {
+    "fr": "Une fonction $f:[a,b]\\to\\mathbb{R}$ continue sur un segment est bornée et atteint ses bornes : il existe $c,d\\in[a,b]$ tels que $f(c)\\le f(x)\\le f(d)$ pour tout $x\\in[a,b]$.",
+    "en": "A continuous function $f:[a,b]\\to\\mathbb{R}$ on a closed bounded interval is bounded and attains its bounds: there are $c,d\\in[a,b]$ with $f(c)\\le f(x)\\le f(d)$ for all $x\\in[a,b]$."
+  },
+  "proof_idea": {
+    "fr": "On choisit des points $x_n$ tels que $f(x_n)$ tende vers la borne supérieure de $f$ (éventuellement $+\\infty$). Une sous-suite converge vers un point $d$ du segment. Par continuité $f(d)$ est la borne supérieure, qui est donc finie et atteinte. On fait de même pour la borne inférieure.",
+    "en": "Choose points $x_n$ such that $f(x_n)$ tends to the supremum of $f$ (possibly $+\\infty$). A subsequence converges to a point $d$ of the interval. By continuity $f(d)$ is the supremum, which is therefore finite and attained. Do the same for the infimum."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Extreme value theorem (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Extreme_value_theorem",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "bolzano-weierstrass",
+      "tools": [
+        "subsequence-extraction"
+      ],
+      "how": {
+        "fr": "Les points où $f$ approche sa borne ont une sous-suite convergente dans le segment.",
+        "en": "The points where $f$ approaches its bound have a subsequence that converges in the interval."
+      }
+    },
+    {
+      "node": "real-completeness",
+      "tools": [
+        "definition-as-supremum"
+      ],
+      "how": {
+        "fr": "La borne supérieure des valeurs de $f$ existe (ou vaut $+\\infty$).",
+        "en": "The supremum of the values of $f$ exists (or is $+\\infty$)."
+      }
+    }
+  ]
+}

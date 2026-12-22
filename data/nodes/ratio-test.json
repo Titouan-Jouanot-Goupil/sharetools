@@ -1,0 +1,59 @@
+{
+  "id": "ratio-test",
+  "kind": "theorem",
+  "area": "series",
+  "level": "L1",
+  "title": {
+    "fr": "Règle de d'Alembert",
+    "en": "Ratio test"
+  },
+  "statement": {
+    "fr": "Soit $(u_n)$ une suite de réels ou complexes non nuls telle que $\\left|\\frac{u_{n+1}}{u_n}\\right|\\to\\ell\\in[0,+\\infty]$. Si $\\ell<1$, $\\sum u_n$ converge absolument. Si $\\ell>1$, elle diverge. Si $\\ell=1$, on ne peut pas conclure.",
+    "en": "Let $(u_n)$ be a sequence of non-zero real or complex numbers with $\\left|\\frac{u_{n+1}}{u_n}\\right|\\to\\ell\\in[0,+\\infty]$. If $\\ell<1$, $\\sum u_n$ converges absolutely. If $\\ell>1$, it diverges. If $\\ell=1$, nothing can be concluded."
+  },
+  "proof_idea": {
+    "fr": "Si $\\ell<1$, on choisit $q$ avec $\\ell<q<1$ : à partir d'un rang $N$, $|u_{n+1}|\\le q|u_n|$, donc $|u_n|\\le Cq^n$ et on compare à une série géométrique. Si $\\ell>1$, $|u_n|$ finit par augmenter et ne tend pas vers $0$. Les séries $\\sum\\frac1n$ et $\\sum\\frac1{n^2}$ ont toutes deux $\\ell=1$.",
+    "en": "If $\\ell<1$, choose $q$ with $\\ell<q<1$: from a rank $N$ on, $|u_{n+1}|\\le q|u_n|$, so $|u_n|\\le Cq^n$ and we compare with a geometric series. If $\\ell>1$, $|u_n|$ eventually increases and does not tend to $0$. The series $\\sum\\frac1n$ and $\\sum\\frac1{n^2}$ both have $\\ell=1$."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Ratio test (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Ratio_test",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "geometric-series",
+      "tools": [
+        "comparison",
+        "induction"
+      ],
+      "how": {
+        "fr": "C'est la série de référence : $|u_n|\\le Cq^n$ avec $q<1$.",
+        "en": "It is the reference series: $|u_n|\\le Cq^n$ with $q<1$."
+      }
+    },
+    {
+      "node": "positive-series-comparison",
+      "tools": [
+        "comparison"
+      ],
+      "how": {
+        "fr": "Elle transmet la convergence de $\\sum Cq^n$ à $\\sum|u_n|$.",
+        "en": "It passes the convergence of $\\sum Cq^n$ on to $\\sum|u_n|$."
+      }
+    },
+    {
+      "node": "absolute-convergence",
+      "tools": [
+        "special-case"
+      ],
+      "how": {
+        "fr": "De la convergence de $\\sum|u_n|$ on déduit celle de $\\sum u_n$.",
+        "en": "The convergence of $\\sum|u_n|$ gives that of $\\sum u_n$."
+      }
+    }
+  ]
+}

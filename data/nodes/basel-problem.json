@@ -1,0 +1,49 @@
+{
+  "id": "basel-problem",
+  "kind": "calculation",
+  "area": "series",
+  "level": "L2",
+  "title": {
+    "fr": "Problème de Bâle",
+    "en": "Basel problem"
+  },
+  "statement": {
+    "fr": "$\\sum_{n=1}^{\\infty}\\frac1{n^2}=\\frac{\\pi^2}6$.",
+    "en": "$\\sum_{n=1}^{\\infty}\\frac1{n^2}=\\frac{\\pi^2}6$."
+  },
+  "proof_idea": {
+    "fr": "Preuve de Cauchy. Pour $0<x<\\frac\\pi2$, $\\sin x<x<\\tan x$ donne $\\cot^2x<\\frac1{x^2}<1+\\cot^2x$. On l'écrit aux points $x_k=\\frac{k\\pi}{2m+1}$, $1\\le k\\le m$, et on somme. Les nombres $\\cot^2x_k$ sont les racines d'un polynôme tiré de la formule de Moivre, et leur somme vaut $\\frac{m(2m-1)}3$. On divise par $\\frac{(2m+1)^2}{\\pi^2}$ et on fait tendre $m$ vers l'infini.",
+    "en": "Cauchy's proof. For $0<x<\\frac\\pi2$, $\\sin x<x<\\tan x$ gives $\\cot^2x<\\frac1{x^2}<1+\\cot^2x$. Write this at the points $x_k=\\frac{k\\pi}{2m+1}$, $1\\le k\\le m$, and add up. The numbers $\\cot^2x_k$ are the roots of a polynomial coming from de Moivre's formula, and their sum is $\\frac{m(2m-1)}3$. Divide by $\\frac{(2m+1)^2}{\\pi^2}$ and let $m$ tend to infinity."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Basel problem (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Basel_problem",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "squeeze-theorem",
+      "tools": [
+        "sum-of-roots",
+        "bounding"
+      ],
+      "how": {
+        "fr": "Les sommes partielles sont coincées entre deux suites qui tendent vers $\\frac{\\pi^2}6$.",
+        "en": "The partial sums are squeezed between two sequences that tend to $\\frac{\\pi^2}6$."
+      }
+    },
+    {
+      "node": "riemann-series",
+      "tools": [
+        "needed-by-statement"
+      ],
+      "how": {
+        "fr": "La série converge, car $2>1$ : sa somme a un sens.",
+        "en": "The series converges, since $2>1$: its sum makes sense."
+      }
+    }
+  ]
+}

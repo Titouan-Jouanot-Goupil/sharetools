@@ -1,0 +1,39 @@
+{
+  "id": "taylor-lagrange",
+  "kind": "theorem",
+  "area": "functions",
+  "level": "L1",
+  "title": {
+    "fr": "Formule de Taylor-Lagrange",
+    "en": "Taylor's theorem with Lagrange remainder"
+  },
+  "statement": {
+    "fr": "Soit $f$ de classe $C^n$ sur $[a,b]$, avec $a<b$, et $n+1$ fois dérivable sur $]a,b[$. Il existe $c\\in{]a,b[}$ tel que $$f(b)=\\sum_{k=0}^{n}\\frac{f^{(k)}(a)}{k!}(b-a)^k+\\frac{f^{(n+1)}(c)}{(n+1)!}(b-a)^{n+1}.$$",
+    "en": "Let $f$ be of class $C^n$ on $[a,b]$, with $a<b$, and $n+1$ times differentiable on $(a,b)$. There is $c\\in(a,b)$ with $$f(b)=\\sum_{k=0}^{n}\\frac{f^{(k)}(a)}{k!}(b-a)^k+\\frac{f^{(n+1)}(c)}{(n+1)!}(b-a)^{n+1}.$$"
+  },
+  "proof_idea": {
+    "fr": "On pose $g(x)=f(b)-\\sum_{k=0}^n\\frac{f^{(k)}(x)}{k!}(b-x)^k-A(b-x)^{n+1}$ et on choisit la constante $A$ pour que $g(a)=0$. Comme $g(b)=0$, $g'$ s'annule en un point $c$. Dans $g'$ presque tous les termes se simplifient, et il reste $A=\\frac{f^{(n+1)}(c)}{(n+1)!}$.",
+    "en": "Let $g(x)=f(b)-\\sum_{k=0}^n\\frac{f^{(k)}(x)}{k!}(b-x)^k-A(b-x)^{n+1}$ and choose the constant $A$ so that $g(a)=0$. Since $g(b)=0$, $g'$ vanishes at some $c$. In $g'$ almost all terms cancel, leaving $A=\\frac{f^{(n+1)}(c)}{(n+1)!}$."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Taylor's theorem (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Taylor's_theorem",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "rolle-theorem",
+      "tools": [
+        "auxiliary-function",
+        "telescoping"
+      ],
+      "how": {
+        "fr": "On l'applique à une fonction construite pour s'annuler aux deux bornes.",
+        "en": "Apply it to a function built to vanish at both ends."
+      }
+    }
+  ]
+}

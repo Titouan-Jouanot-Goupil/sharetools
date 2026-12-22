@@ -1,0 +1,53 @@
+{
+  "id": "riemann-series",
+  "kind": "theorem",
+  "area": "series",
+  "level": "L1",
+  "title": {
+    "fr": "Séries de Riemann",
+    "en": "p-series"
+  },
+  "statement": {
+    "fr": "Pour $s\\in\\mathbb{R}$, la série $\\sum_{n\\ge1}\\frac1{n^s}$ converge si et seulement si $s>1$.",
+    "en": "For $s\\in\\mathbb{R}$, the series $\\sum_{n\\ge1}\\frac1{n^s}$ converges if and only if $s>1$."
+  },
+  "proof_idea": {
+    "fr": "Pour $s>0$, on compare à l'intégrale de $t\\mapsto t^{-s}$, qu'on calcule avec une primitive : $\\int_1^N t^{-s}dt=\\frac{N^{1-s}-1}{1-s}$ si $s\\ne1$, et $\\ln N$ si $s=1$. Elle reste bornée exactement quand $s>1$. Pour $s\\le0$ le terme général ne tend pas vers $0$.",
+    "en": "For $s>0$, compare with the integral of $t\\mapsto t^{-s}$, computed with an antiderivative: $\\int_1^N t^{-s}dt=\\frac{N^{1-s}-1}{1-s}$ if $s\\ne1$, and $\\ln N$ if $s=1$. It stays bounded exactly when $s>1$. For $s\\le0$ the general term does not tend to $0$."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Harmonic series (mathematics) (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Harmonic_series_(mathematics)#p-series",
+      "kind": "encyclopedia"
+    },
+    {
+      "title": "Integral test for convergence (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Integral_test_for_convergence",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "series-integral-comparison",
+      "tools": [
+        "comparison"
+      ],
+      "how": {
+        "fr": "La série a la même nature que $\\int_1^{+\\infty}t^{-s}dt$.",
+        "en": "The series behaves like $\\int_1^{+\\infty}t^{-s}dt$."
+      }
+    },
+    {
+      "node": "fundamental-theorem-calculus",
+      "tools": [
+        "special-case"
+      ],
+      "how": {
+        "fr": "Une primitive de $t^{-s}$ donne la valeur exacte de l'intégrale.",
+        "en": "An antiderivative of $t^{-s}$ gives the exact value of the integral."
+      }
+    }
+  ]
+}

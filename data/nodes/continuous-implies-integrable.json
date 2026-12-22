@@ -1,0 +1,39 @@
+{
+  "id": "continuous-implies-integrable",
+  "kind": "theorem",
+  "area": "integrals",
+  "level": "L1",
+  "title": {
+    "fr": "Une fonction continue sur un segment est intégrable",
+    "en": "A continuous function on a closed interval is integrable"
+  },
+  "statement": {
+    "fr": "Toute fonction continue $f:[a,b]\\to\\mathbb{R}$ est intégrable au sens de Riemann.",
+    "en": "Every continuous function $f:[a,b]\\to\\mathbb{R}$ is Riemann integrable."
+  },
+  "proof_idea": {
+    "fr": "On découpe $[a,b]$ en morceaux assez petits pour que $f$ varie de moins de $\\varepsilon$ sur chacun. On encadre alors $f$ par deux fonctions en escalier dont les intégrales diffèrent d'au plus $\\varepsilon(b-a)$.",
+    "en": "Cut $[a,b]$ into pieces small enough for $f$ to vary by less than $\\varepsilon$ on each. Then $f$ lies between two step functions whose integrals differ by at most $\\varepsilon(b-a)$."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Riemann integral (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Riemann_integral",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "heine-uniform-continuity",
+      "tools": [
+        "bounding",
+        "epsilon-definition"
+      ],
+      "how": {
+        "fr": "Elle donne une même taille de morceaux pour tout le segment.",
+        "en": "It gives one size of pieces that works on the whole interval."
+      }
+    }
+  ]
+}

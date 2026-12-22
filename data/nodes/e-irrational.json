@@ -1,0 +1,49 @@
+{
+  "id": "e-irrational",
+  "kind": "theorem",
+  "area": "beyond",
+  "level": "L1",
+  "title": {
+    "fr": "$e$ est irrationnel",
+    "en": "$e$ is irrational"
+  },
+  "statement": {
+    "fr": "Le nombre $e$ n'est pas un nombre rationnel.",
+    "en": "The number $e$ is not a rational number."
+  },
+  "proof_idea": {
+    "fr": "Si $e=\\frac pq$ avec $q\\ge1$, alors $q!\\left(e-\\sum_{k=0}^q\\frac1{k!}\\right)$ est un entier. C'est aussi $\\sum_{k>q}\\frac{q!}{k!}$, strictement positif et plus petit que $\\sum_{j\\ge1}\\frac1{(q+1)^j}=\\frac1q\\le1$. Aucun entier n'est strictement entre $0$ et $1$.",
+    "en": "If $e=\\frac pq$ with $q\\ge1$, then $q!\\left(e-\\sum_{k=0}^q\\frac1{k!}\\right)$ is an integer. It is also $\\sum_{k>q}\\frac{q!}{k!}$, positive and smaller than $\\sum_{j\\ge1}\\frac1{(q+1)^j}=\\frac1q\\le1$. No integer lies strictly between $0$ and $1$."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Proof that e is irrational (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Proof_that_e_is_irrational",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "exponential-series",
+      "tools": [
+        "contradiction",
+        "integer-squeeze"
+      ],
+      "how": {
+        "fr": "Elle écrit $e$ comme une somme de $\\frac1{k!}$, dont le reste est minuscule.",
+        "en": "It writes $e$ as a sum of $\\frac1{k!}$, whose tail is tiny."
+      }
+    },
+    {
+      "node": "geometric-series",
+      "tools": [
+        "comparison"
+      ],
+      "how": {
+        "fr": "Elle majore le reste par $\\frac1q$.",
+        "en": "It bounds the tail by $\\frac1q$."
+      }
+    }
+  ]
+}

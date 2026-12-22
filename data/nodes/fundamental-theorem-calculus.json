@@ -1,0 +1,49 @@
+{
+  "id": "fundamental-theorem-calculus",
+  "kind": "theorem",
+  "area": "integrals",
+  "level": "L1",
+  "title": {
+    "fr": "Théorème fondamental de l'analyse",
+    "en": "Fundamental theorem of calculus"
+  },
+  "statement": {
+    "fr": "Soit $f$ continue sur un intervalle $I$ et $a\\in I$. La fonction $F(x)=\\int_a^xf(t)\\,dt$ est l'unique primitive de $f$ sur $I$ nulle en $a$. Pour toute primitive $G$ de $f$ et tous $u,v\\in I$, $\\int_u^vf=G(v)-G(u)$.",
+    "en": "Let $f$ be continuous on an interval $I$ and $a\\in I$. The function $F(x)=\\int_a^xf(t)\\,dt$ is the only antiderivative of $f$ on $I$ that is zero at $a$. For every antiderivative $G$ of $f$ and all $u,v\\in I$, $\\int_u^vf=G(v)-G(u)$."
+  },
+  "proof_idea": {
+    "fr": "Le taux d'accroissement $\\frac{F(x+h)-F(x)}h$ est la moyenne de $f$ entre $x$ et $x+h$ : par continuité elle tend vers $f(x)$. Deux primitives ont une différence de dérivée nulle, donc constante sur l'intervalle.",
+    "en": "The difference quotient $\\frac{F(x+h)-F(x)}h$ is the average of $f$ between $x$ and $x+h$: by continuity it tends to $f(x)$. Two antiderivatives have a difference whose derivative is zero, so it is constant on the interval."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Fundamental theorem of calculus (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Fundamental_theorem_of_calculus",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "continuous-implies-integrable",
+      "tools": [
+        "bounding",
+        "epsilon-definition"
+      ],
+      "how": {
+        "fr": "L'intégrale qui définit $F$ existe.",
+        "en": "The integral that defines $F$ exists."
+      }
+    },
+    {
+      "node": "derivative-sign-monotonicity",
+      "tools": [
+        "special-case"
+      ],
+      "how": {
+        "fr": "Une fonction de dérivée nulle sur un intervalle est constante : deux primitives diffèrent d'une constante.",
+        "en": "A function with zero derivative on an interval is constant: two antiderivatives differ by a constant."
+      }
+    }
+  ]
+}

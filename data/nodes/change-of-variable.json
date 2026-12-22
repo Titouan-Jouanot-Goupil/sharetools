@@ -1,0 +1,38 @@
+{
+  "id": "change-of-variable",
+  "kind": "theorem",
+  "area": "integrals",
+  "level": "L1",
+  "title": {
+    "fr": "Changement de variable",
+    "en": "Change of variable"
+  },
+  "statement": {
+    "fr": "Soit $f$ continue sur un intervalle $I$ et $\\varphi:[\\alpha,\\beta]\\to I$ de classe $C^1$. Alors $\\int_{\\varphi(\\alpha)}^{\\varphi(\\beta)}f(x)\\,dx=\\int_\\alpha^\\beta f(\\varphi(t))\\,\\varphi'(t)\\,dt$.",
+    "en": "Let $f$ be continuous on an interval $I$ and $\\varphi:[\\alpha,\\beta]\\to I$ of class $C^1$. Then $\\int_{\\varphi(\\alpha)}^{\\varphi(\\beta)}f(x)\\,dx=\\int_\\alpha^\\beta f(\\varphi(t))\\,\\varphi'(t)\\,dt$."
+  },
+  "proof_idea": {
+    "fr": "Soit $F$ une primitive de $f$. La fonction composée $F\\circ\\varphi$ est une primitive de $(f\\circ\\varphi)\\varphi'$. Les deux membres valent $F(\\varphi(\\beta))-F(\\varphi(\\alpha))$. Il n'est pas nécessaire que $\\varphi$ soit bijective.",
+    "en": "Let $F$ be an antiderivative of $f$. The composite $F\\circ\\varphi$ is an antiderivative of $(f\\circ\\varphi)\\varphi'$. Both sides equal $F(\\varphi(\\beta))-F(\\varphi(\\alpha))$. $\\varphi$ need not be a bijection."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Integration by substitution (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Integration_by_substitution",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "fundamental-theorem-calculus",
+      "tools": [
+        "substitution"
+      ],
+      "how": {
+        "fr": "On l'applique deux fois : à $f$ et à $(f\\circ\\varphi)\\varphi'$.",
+        "en": "Apply it twice: to $f$ and to $(f\\circ\\varphi)\\varphi'$."
+      }
+    }
+  ]
+}

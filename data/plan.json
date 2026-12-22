@@ -59,6 +59,8 @@
     "prime-counting-error-bound",
     "euler-constant-irrational",
     "schanuel-conjecture",
-    "e-pi-algebraic-independence"
+    "e-pi-algebraic-independence",
+    "pi-normal",
+    "pi-digits-infinitely-often"
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "id": "intermediate-value-theorem",
+  "kind": "theorem",
+  "area": "functions",
+  "level": "L1",
+  "title": {
+    "fr": "Théorème des valeurs intermédiaires",
+    "en": "Intermediate value theorem"
+  },
+  "statement": {
+    "fr": "Soit $f:[a,b]\\to\\mathbb{R}$ continue. Pour tout réel $y$ compris entre $f(a)$ et $f(b)$, il existe $c\\in[a,b]$ tel que $f(c)=y$.",
+    "en": "Let $f:[a,b]\\to\\mathbb{R}$ be continuous. For every real $y$ between $f(a)$ and $f(b)$, there is $c\\in[a,b]$ with $f(c)=y$."
+  },
+  "proof_idea": {
+    "fr": "On coupe $[a,b]$ en deux et on garde la moitié aux bornes de laquelle $f$ encadre encore $y$. En recommençant, on obtient deux suites adjacentes, de limite $c$. Par continuité, $f(c)$ est à la fois inférieur et supérieur ou égal à $y$.",
+    "en": "Cut $[a,b]$ in half and keep the half at whose ends $f$ still brackets $y$. Repeating this gives two adjacent sequences with limit $c$. By continuity, $f(c)$ is both at most and at least $y$."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Intermediate value theorem (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Intermediate_value_theorem",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "adjacent-sequences",
+      "tools": [
+        "bisection"
+      ],
+      "how": {
+        "fr": "Les bornes des intervalles successifs convergent vers un même point $c$.",
+        "en": "The ends of the successive intervals converge to one point $c$."
+      }
+    }
+  ]
+}

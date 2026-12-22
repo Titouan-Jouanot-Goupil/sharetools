@@ -1,0 +1,39 @@
+{
+  "id": "pi-digits-infinitely-often",
+  "kind": "theorem",
+  "area": "beyond",
+  "level": "research",
+  "title": {
+    "fr": "Chaque chiffre apparaît une infinité de fois dans $\\pi$",
+    "en": "Every digit appears infinitely often in $\\pi$"
+  },
+  "statement": {
+    "fr": "Chacun des chiffres de $0$ à $9$ apparaît une infinité de fois dans l'écriture décimale de $\\pi$.",
+    "en": "Each of the digits $0$ to $9$ appears infinitely often in the decimal expansion of $\\pi$."
+  },
+  "proof_idea": {
+    "fr": "Si $\\pi$ est normal, chaque chiffre a la fréquence $\\frac1{10}$, qui n'est pas nulle : il apparaît donc une infinité de fois. Mais on ne sait pas démontrer que $\\pi$ est normal, ni ce résultat directement. L'irrationalité de $\\pi$ montre seulement qu'au moins deux chiffres reviennent sans fin.",
+    "en": "If $\\pi$ is normal, each digit has frequency $\\frac1{10}$, which is not zero: so it appears infinitely often. But nobody can prove that $\\pi$ is normal, nor this result directly. The irrationality of $\\pi$ only shows that at least two digits keep coming back."
+  },
+  "evidence": "conditional",
+  "sources": [
+    {
+      "title": "Normal number (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Normal_number",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "pi-normal",
+      "tools": [
+        "special-case",
+        "contradiction"
+      ],
+      "how": {
+        "fr": "C'est le cas des suites d'un seul chiffre : un nombre fini d'apparitions donnerait une fréquence nulle.",
+        "en": "It is the case of one-digit strings: finitely many appearances would give frequency zero."
+      }
+    }
+  ]
+}

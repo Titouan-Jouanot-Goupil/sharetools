@@ -1,0 +1,38 @@
+{
+  "id": "adjacent-sequences",
+  "kind": "theorem",
+  "area": "sequences",
+  "level": "L1",
+  "title": {
+    "fr": "Théorème des suites adjacentes",
+    "en": "Adjacent sequences theorem"
+  },
+  "statement": {
+    "fr": "Si $(a_n)$ est croissante, $(b_n)$ décroissante et $b_n-a_n\\to0$, alors $(a_n)$ et $(b_n)$ convergent vers la même limite $\\ell$, et $a_n\\le\\ell\\le b_n$ pour tout $n$.",
+    "en": "If $(a_n)$ is increasing, $(b_n)$ is decreasing and $b_n-a_n\\to0$, then $(a_n)$ and $(b_n)$ converge to the same limit $\\ell$, and $a_n\\le\\ell\\le b_n$ for all $n$."
+  },
+  "proof_idea": {
+    "fr": "La suite $b_n-a_n$ décroît vers $0$, donc elle est positive : $a_n\\le b_n\\le b_0$. Ainsi $(a_n)$ est croissante et majorée, $(b_n)$ décroissante et minorée : les deux convergent. Leurs limites sont égales car la différence tend vers $0$.",
+    "en": "The sequence $b_n-a_n$ decreases to $0$, so it is non-negative: $a_n\\le b_n\\le b_0$. Hence $(a_n)$ is increasing and bounded above, $(b_n)$ decreasing and bounded below: both converge. Their limits are equal because the difference tends to $0$."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Nested intervals (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Nested_intervals",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "monotone-convergence",
+      "tools": [
+        "monotone-bounded"
+      ],
+      "how": {
+        "fr": "Chacune des deux suites est monotone et bornée par l'autre, donc converge.",
+        "en": "Each of the two sequences is monotone and bounded by the other, so it converges."
+      }
+    }
+  ]
+}

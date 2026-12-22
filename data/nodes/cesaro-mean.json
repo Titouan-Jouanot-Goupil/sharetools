@@ -1,0 +1,44 @@
+{
+  "id": "cesaro-mean",
+  "kind": "theorem",
+  "area": "sequences",
+  "level": "L1",
+  "title": {
+    "fr": "Théorème de Cesàro",
+    "en": "Cesàro mean theorem"
+  },
+  "statement": {
+    "fr": "Si $u_n\\to\\ell$ avec $\\ell\\in\\mathbb{R}$, alors $\\dfrac{u_1+\\dots+u_n}{n}\\to\\ell$. La réciproque est fausse.",
+    "en": "If $u_n\\to\\ell$ with $\\ell\\in\\mathbb{R}$, then $\\dfrac{u_1+\\dots+u_n}{n}\\to\\ell$. The converse is false."
+  },
+  "proof_idea": {
+    "fr": "On étudie $\\frac1n\\sum_{k\\le n}|u_k-\\ell|$ et on coupe la somme à un rang $N$ : le début est une constante divisée par $n$, et chaque terme de la fin est plus petit que $\\varepsilon$. La suite $(-1)^n$ montre que la réciproque est fausse.",
+    "en": "Study $\\frac1n\\sum_{k\\le n}|u_k-\\ell|$ and cut the sum at a rank $N$: the beginning is a constant divided by $n$, and each term of the end is smaller than $\\varepsilon$. The sequence $(-1)^n$ shows that the converse is false."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Cesàro summation (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Cesàro_summation",
+      "kind": "encyclopedia"
+    },
+    {
+      "title": "Stolz–Cesàro theorem (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Stolz–Cesàro_theorem",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "squeeze-theorem",
+      "tools": [
+        "sum-splitting",
+        "bounding"
+      ],
+      "how": {
+        "fr": "L'écart à la limite est coincé entre 0 et une quantité aussi petite qu'on veut.",
+        "en": "The distance to the limit is squeezed between 0 and a quantity as small as we like."
+      }
+    }
+  ]
+}

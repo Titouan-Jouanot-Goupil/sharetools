@@ -1,0 +1,38 @@
+{
+  "id": "absolute-convergence",
+  "kind": "theorem",
+  "area": "series",
+  "level": "L1",
+  "title": {
+    "fr": "La convergence absolue entraîne la convergence",
+    "en": "Absolute convergence implies convergence"
+  },
+  "statement": {
+    "fr": "Soit $(u_n)$ une suite réelle ou complexe. Si $\\sum|u_n|$ converge, alors $\\sum u_n$ converge et $\\left|\\sum u_n\\right|\\le\\sum|u_n|$. La réciproque est fausse.",
+    "en": "Let $(u_n)$ be a real or complex sequence. If $\\sum|u_n|$ converges, then $\\sum u_n$ converges and $\\left|\\sum u_n\\right|\\le\\sum|u_n|$. The converse is false."
+  },
+  "proof_idea": {
+    "fr": "Par l'inégalité triangulaire, $\\left|\\sum_{k=p+1}^qu_k\\right|\\le\\sum_{k=p+1}^q|u_k|$, qui est aussi petit qu'on veut : les sommes partielles forment une suite de Cauchy. La série $\\sum\\frac{(-1)^n}{n}$ montre que la réciproque est fausse.",
+    "en": "By the triangle inequality, $\\left|\\sum_{k=p+1}^qu_k\\right|\\le\\sum_{k=p+1}^q|u_k|$, which is as small as we like: the partial sums form a Cauchy sequence. The series $\\sum\\frac{(-1)^n}{n}$ shows that the converse is false."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Absolute convergence (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Absolute_convergence",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "cauchy-criterion",
+      "tools": [
+        "bounding"
+      ],
+      "how": {
+        "fr": "Les sommes partielles sont de Cauchy, donc convergent (dans le cas complexe, parties réelle et imaginaire).",
+        "en": "The partial sums are Cauchy, so they converge (in the complex case, real and imaginary parts)."
+      }
+    }
+  ]
+}

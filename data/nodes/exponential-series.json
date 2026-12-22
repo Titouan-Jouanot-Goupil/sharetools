@@ -1,0 +1,54 @@
+{
+  "id": "exponential-series",
+  "kind": "calculation",
+  "area": "series",
+  "level": "L1",
+  "title": {
+    "fr": "Développement en série de l'exponentielle",
+    "en": "Series of the exponential"
+  },
+  "statement": {
+    "fr": "Pour tout réel $x$, $e^x=\\sum_{n=0}^{\\infty}\\frac{x^n}{n!}$.",
+    "en": "For every real $x$, $e^x=\\sum_{n=0}^{\\infty}\\frac{x^n}{n!}$."
+  },
+  "proof_idea": {
+    "fr": "Toutes les dérivées de l'exponentielle valent $1$ en $0$. L'écart entre $e^x$ et la somme jusqu'à $n$ est donc au plus $\\frac{|x|^{n+1}}{(n+1)!}e^{|x|}$. Or $\\frac{|x|^n}{n!}\\to0$, car c'est le terme d'une série convergente.",
+    "en": "All derivatives of the exponential equal $1$ at $0$. So the gap between $e^x$ and the sum up to $n$ is at most $\\frac{|x|^{n+1}}{(n+1)!}e^{|x|}$. And $\\frac{|x|^n}{n!}\\to0$, as the term of a convergent series."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Exponential function (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Exponential_function",
+      "kind": "encyclopedia"
+    },
+    {
+      "title": "Taylor series (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Taylor_series",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "taylor-lagrange",
+      "tools": [
+        "series-expansion",
+        "bounding"
+      ],
+      "how": {
+        "fr": "Elle donne une majoration du reste entre 0 et $x$.",
+        "en": "It gives a bound on the remainder between 0 and $x$."
+      }
+    },
+    {
+      "node": "ratio-test",
+      "tools": [
+        "recurrence-relation"
+      ],
+      "how": {
+        "fr": "Le rapport $\\frac{|x|}{n+1}$ tend vers 0 : la série converge, donc son terme général tend vers 0.",
+        "en": "The ratio $\\frac{|x|}{n+1}$ tends to 0: the series converges, so its general term tends to 0."
+      }
+    }
+  ]
+}

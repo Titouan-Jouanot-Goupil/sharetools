@@ -1,0 +1,38 @@
+{
+  "id": "integration-by-parts",
+  "kind": "theorem",
+  "area": "integrals",
+  "level": "L1",
+  "title": {
+    "fr": "Intégration par parties",
+    "en": "Integration by parts"
+  },
+  "statement": {
+    "fr": "Si $u$ et $v$ sont de classe $C^1$ sur $[a,b]$, alors $\\int_a^bu'v=\\big[uv\\big]_a^b-\\int_a^buv'$.",
+    "en": "If $u$ and $v$ are of class $C^1$ on $[a,b]$, then $\\int_a^bu'v=\\big[uv\\big]_a^b-\\int_a^buv'$."
+  },
+  "proof_idea": {
+    "fr": "La fonction $uv$ est une primitive de $u'v+uv'$, qui est continue. On intègre cette égalité entre $a$ et $b$.",
+    "en": "The function $uv$ is an antiderivative of $u'v+uv'$, which is continuous. Integrate this equality from $a$ to $b$."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Integration by parts (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Integration_by_parts",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "fundamental-theorem-calculus",
+      "tools": [
+        "special-case"
+      ],
+      "how": {
+        "fr": "On l'applique à la dérivée du produit $uv$.",
+        "en": "Apply it to the derivative of the product $uv$."
+      }
+    }
+  ]
+}

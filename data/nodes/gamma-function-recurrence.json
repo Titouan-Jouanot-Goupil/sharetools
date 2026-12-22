@@ -1,0 +1,40 @@
+{
+  "id": "gamma-function-recurrence",
+  "kind": "theorem",
+  "area": "integrals",
+  "level": "L2",
+  "title": {
+    "fr": "Relation fonctionnelle de la fonction Gamma",
+    "en": "Functional equation of the Gamma function"
+  },
+  "statement": {
+    "fr": "Pour $x>0$, $\\Gamma(x)=\\int_0^{+\\infty}t^{x-1}e^{-t}\\,dt$ converge et $\\Gamma(x+1)=x\\,\\Gamma(x)$. En particulier $\\Gamma(n+1)=n!$ pour tout entier $n\\ge0$.",
+    "en": "For $x>0$, $\\Gamma(x)=\\int_0^{+\\infty}t^{x-1}e^{-t}\\,dt$ converges and $\\Gamma(x+1)=x\\,\\Gamma(x)$. In particular $\\Gamma(n+1)=n!$ for every integer $n\\ge0$."
+  },
+  "proof_idea": {
+    "fr": "En $0$, $t^{x-1}$ est intégrable car $x>0$ ; à l'infini l'exponentielle l'emporte. On intègre $t^xe^{-t}$ par parties entre $\\varepsilon$ et $A$ : le terme tout intégré tend vers $0$. Comme $\\Gamma(1)=1$, une récurrence donne les factorielles.",
+    "en": "Near $0$, $t^{x-1}$ is integrable since $x>0$; at infinity the exponential wins. Integrate $t^xe^{-t}$ by parts between $\\varepsilon$ and $A$: the boundary term tends to $0$. Since $\\Gamma(1)=1$, induction gives the factorials."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Gamma function (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Gamma_function",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "integration-by-parts",
+      "tools": [
+        "integration-by-parts-trick",
+        "recurrence-relation",
+        "induction"
+      ],
+      "how": {
+        "fr": "En dérivant $t^x$ et en intégrant $e^{-t}$, on relie $\\Gamma(x+1)$ à $\\Gamma(x)$.",
+        "en": "Differentiating $t^x$ and integrating $e^{-t}$ links $\\Gamma(x+1)$ to $\\Gamma(x)$."
+      }
+    }
+  ]
+}

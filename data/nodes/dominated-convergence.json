@@ -1,0 +1,39 @@
+{
+  "id": "dominated-convergence",
+  "kind": "theorem",
+  "area": "integrals",
+  "level": "L3",
+  "title": {
+    "fr": "Théorème de convergence dominée",
+    "en": "Dominated convergence theorem"
+  },
+  "statement": {
+    "fr": "Soit $(f_n)$ une suite de fonctions mesurables sur un espace mesuré, à valeurs réelles, qui converge presque partout vers une fonction mesurable $f$. S'il existe $g$ intégrable telle que $|f_n|\\le g$ presque partout pour tout $n$, alors $f$ est intégrable et $\\int f_n\\to\\int f$ (intégrale de Lebesgue).",
+    "en": "Let $(f_n)$ be a sequence of real-valued measurable functions on a measure space that converges almost everywhere to a measurable function $f$. If there is an integrable $g$ with $|f_n|\\le g$ almost everywhere for all $n$, then $f$ is integrable and $\\int f_n\\to\\int f$ (Lebesgue integral)."
+  },
+  "proof_idea": {
+    "fr": "La fonction $2g-|f_n-f|$ est positive et tend vers $2g$. Le lemme de Fatou lui donne $\\int2g\\le\\int2g-\\limsup\\int|f_n-f|$, donc $\\int|f_n-f|\\to0$. En première et deuxième année le théorème est souvent admis, pour des fonctions continues par morceaux.",
+    "en": "The function $2g-|f_n-f|$ is non-negative and tends to $2g$. Fatou's lemma gives $\\int2g\\le\\int2g-\\limsup\\int|f_n-f|$, so $\\int|f_n-f|\\to0$. In the first two years the theorem is often admitted, for piecewise continuous functions."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Dominated convergence theorem (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Dominated_convergence_theorem",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "real-completeness",
+      "tools": [
+        "definition-as-supremum",
+        "limit-interchange"
+      ],
+      "how": {
+        "fr": "L'intégrale d'une fonction positive est définie comme une borne supérieure ; le lemme de Fatou en découle.",
+        "en": "The integral of a non-negative function is defined as a supremum; Fatou's lemma comes from it."
+      }
+    }
+  ]
+}

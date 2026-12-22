@@ -1,0 +1,38 @@
+{
+  "id": "euler-constant-irrational",
+  "kind": "conjecture",
+  "area": "beyond",
+  "level": "research",
+  "title": {
+    "fr": "La constante d'Euler est irrationnelle",
+    "en": "Euler's constant is irrational"
+  },
+  "statement": {
+    "fr": "Le nombre $\\gamma=\\lim_{n\\to\\infty}\\left(\\sum_{k=1}^n\\frac1k-\\ln n\\right)$ est irrationnel.",
+    "en": "The number $\\gamma=\\lim_{n\\to\\infty}\\left(\\sum_{k=1}^n\\frac1k-\\ln n\\right)$ is irrational."
+  },
+  "proof_idea": {
+    "fr": "Aucune preuve acceptée n'était connue en décembre 2026. On y croit parce que les constantes de ce type semblent irrationnelles dès qu'aucune raison ne l'empêche, et parce que le développement en fraction continue de $\\gamma$ montre que, s'il était rationnel, son dénominateur serait gigantesque.",
+    "en": "No accepted proof was known in December 2026. People believe it because constants of this kind seem to be irrational unless something prevents it, and because the continued fraction of $\\gamma$ shows that, if it were rational, its denominator would be gigantic."
+  },
+  "evidence": "conjecture",
+  "sources": [
+    {
+      "title": "Euler's constant (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Euler's_constant",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "euler-constant-existence",
+      "tools": [
+        "needed-by-statement"
+      ],
+      "how": {
+        "fr": "Elle montre que $\\gamma$ existe.",
+        "en": "It shows that $\\gamma$ exists."
+      }
+    }
+  ]
+}

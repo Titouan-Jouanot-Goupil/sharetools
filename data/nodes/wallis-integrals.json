@@ -1,0 +1,49 @@
+{
+  "id": "wallis-integrals",
+  "kind": "calculation",
+  "area": "integrals",
+  "level": "L1",
+  "title": {
+    "fr": "Intégrales de Wallis",
+    "en": "Wallis integrals"
+  },
+  "statement": {
+    "fr": "Soit $W_n=\\int_0^{\\pi/2}\\sin^nt\\,dt$. Pour tout $n\\ge0$, $W_{n+2}=\\frac{n+1}{n+2}W_n$. De plus $(n+1)W_nW_{n+1}=\\frac\\pi2$ et $W_n\\sim\\sqrt{\\frac\\pi{2n}}$.",
+    "en": "Let $W_n=\\int_0^{\\pi/2}\\sin^nt\\,dt$. For every $n\\ge0$, $W_{n+2}=\\frac{n+1}{n+2}W_n$. Moreover $(n+1)W_nW_{n+1}=\\frac\\pi2$ and $W_n\\sim\\sqrt{\\frac\\pi{2n}}$."
+  },
+  "proof_idea": {
+    "fr": "On écrit $\\sin^{n+2}=\\sin^{n+1}\\cdot\\sin$, on intègre par parties, puis on remplace $\\cos^2$ par $1-\\sin^2$. La relation obtenue montre que $(n+1)W_nW_{n+1}$ ne dépend pas de $n$, et vaut $W_0W_1=\\frac\\pi2$. Comme $(W_n)$ décroît, $\\frac{n+1}{n+2}\\le\\frac{W_{n+1}}{W_n}\\le1$ : le rapport tend vers $1$, d'où l'équivalent.",
+    "en": "Write $\\sin^{n+2}=\\sin^{n+1}\\cdot\\sin$, integrate by parts, then replace $\\cos^2$ by $1-\\sin^2$. The relation shows that $(n+1)W_nW_{n+1}$ does not depend on $n$, and equals $W_0W_1=\\frac\\pi2$. Since $(W_n)$ decreases, $\\frac{n+1}{n+2}\\le\\frac{W_{n+1}}{W_n}\\le1$: the ratio tends to $1$, which gives the equivalent."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Wallis' integrals (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Wallis'_integrals",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "integration-by-parts",
+      "tools": [
+        "integration-by-parts-trick",
+        "recurrence-relation"
+      ],
+      "how": {
+        "fr": "Elle relie $W_{n+2}$ à $W_n$.",
+        "en": "It links $W_{n+2}$ to $W_n$."
+      }
+    },
+    {
+      "node": "squeeze-theorem",
+      "tools": [
+        "bounding"
+      ],
+      "how": {
+        "fr": "Le rapport $\\frac{W_{n+1}}{W_n}$ est coincé entre deux suites qui tendent vers 1.",
+        "en": "The ratio $\\frac{W_{n+1}}{W_n}$ is squeezed between two sequences that tend to 1."
+      }
+    }
+  ]
+}

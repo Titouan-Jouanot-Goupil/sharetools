@@ -1,0 +1,39 @@
+{
+  "id": "monotone-convergence",
+  "kind": "theorem",
+  "area": "sequences",
+  "level": "L1",
+  "title": {
+    "fr": "Théorème de la limite monotone",
+    "en": "Monotone convergence theorem for sequences"
+  },
+  "statement": {
+    "fr": "Toute suite réelle croissante et majorée converge, et sa limite est $\\sup_n u_n$.",
+    "en": "Every increasing real sequence that is bounded above converges, and its limit is $\\sup_n u_n$."
+  },
+  "proof_idea": {
+    "fr": "Poser $\\ell=\\sup_n u_n$. Pour $\\varepsilon>0$, un terme $u_N$ dépasse $\\ell-\\varepsilon$ ; par croissance, tous les suivants restent entre $\\ell-\\varepsilon$ et $\\ell$.",
+    "en": "Let $\\ell=\\sup_n u_n$. For $\\varepsilon>0$, some term $u_N$ exceeds $\\ell-\\varepsilon$; since the sequence increases, all later terms stay between $\\ell-\\varepsilon$ and $\\ell$."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Monotone convergence theorem (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Monotone_convergence_theorem",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "real-completeness",
+      "tools": [
+        "epsilon-definition",
+        "monotone-bounded"
+      ],
+      "how": {
+        "fr": "La borne supérieure existe et donne la limite candidate.",
+        "en": "The least upper bound exists and gives the candidate limit."
+      }
+    }
+  ]
+}

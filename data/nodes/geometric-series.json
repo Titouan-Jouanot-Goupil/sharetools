@@ -1,0 +1,38 @@
+{
+  "id": "geometric-series",
+  "kind": "calculation",
+  "area": "series",
+  "level": "L1",
+  "title": {
+    "fr": "Série géométrique",
+    "en": "Geometric series"
+  },
+  "statement": {
+    "fr": "La série $\\sum q^n$, $q\\in\\mathbb{R}$, converge si et seulement si $|q|<1$, et alors $\\sum_{n=0}^{\\infty}q^n=\\frac1{1-q}$.",
+    "en": "The series $\\sum q^n$, $q\\in\\mathbb{R}$, converges if and only if $|q|<1$, and then $\\sum_{n=0}^{\\infty}q^n=\\frac1{1-q}$."
+  },
+  "proof_idea": {
+    "fr": "En multipliant la somme partielle par $1-q$, tout se simplifie : $(1-q)\\sum_{k=0}^nq^k=1-q^{n+1}$. Pour $|q|<1$ on passe à la limite. Pour $|q|\\ge1$, le terme général ne tend pas vers $0$.",
+    "en": "Multiplying the partial sum by $1-q$, everything cancels: $(1-q)\\sum_{k=0}^nq^k=1-q^{n+1}$. For $|q|<1$ take the limit. For $|q|\\ge1$, the general term does not tend to $0$."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Geometric series (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Geometric_series",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "geometric-sequence-limit",
+      "tools": [
+        "telescoping"
+      ],
+      "how": {
+        "fr": "Dans la somme partielle explicite, $q^{n+1}$ tend vers 0.",
+        "en": "In the explicit partial sum, $q^{n+1}$ tends to 0."
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "derivative-sign-monotonicity",
+  "kind": "theorem",
+  "area": "functions",
+  "level": "L1",
+  "title": {
+    "fr": "Signe de la dérivée et sens de variation",
+    "en": "Sign of the derivative and monotonicity"
+  },
+  "statement": {
+    "fr": "Soit $f$ dérivable sur un intervalle $I$. $f$ est croissante sur $I$ si et seulement si $f'\\ge0$ sur $I$, et $f$ est constante si et seulement si $f'=0$ sur $I$. Si $f'>0$ sur $I$, $f$ est strictement croissante.",
+    "en": "Let $f$ be differentiable on an interval $I$. $f$ is increasing (in the wide sense) on $I$ if and only if $f'\\ge0$ on $I$, and $f$ is constant if and only if $f'=0$ on $I$. If $f'>0$ on $I$, $f$ is strictly increasing."
+  },
+  "proof_idea": {
+    "fr": "Si $f$ est croissante, ses taux d'accroissement sont positifs, donc $f'\\ge0$. Réciproquement, pour $x<y$ dans $I$, $f(y)-f(x)=f'(c)(y-x)$ a le signe de $f'(c)$. L'hypothèse que $I$ est un intervalle est indispensable.",
+    "en": "If $f$ is increasing, its difference quotients are non-negative, so $f'\\ge0$. Conversely, for $x<y$ in $I$, $f(y)-f(x)=f'(c)(y-x)$ has the sign of $f'(c)$. The hypothesis that $I$ is an interval is essential."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Monotonic function (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Monotonic_function",
+      "kind": "encyclopedia"
+    },
+    {
+      "title": "Mean value theorem (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Mean_value_theorem",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "mean-value-theorem",
+      "tools": [
+        "special-case"
+      ],
+      "how": {
+        "fr": "Il transforme le signe de $f'$ en signe de $f(y)-f(x)$.",
+        "en": "It turns the sign of $f'$ into the sign of $f(y)-f(x)$."
+      }
+    }
+  ]
+}

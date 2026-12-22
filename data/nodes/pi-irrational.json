@@ -1,0 +1,50 @@
+{
+  "id": "pi-irrational",
+  "kind": "theorem",
+  "area": "beyond",
+  "level": "L2",
+  "title": {
+    "fr": "$\\pi$ est irrationnel",
+    "en": "$\\pi$ is irrational"
+  },
+  "statement": {
+    "fr": "Le nombre $\\pi$ n'est pas un nombre rationnel.",
+    "en": "The number $\\pi$ is not a rational number."
+  },
+  "proof_idea": {
+    "fr": "Preuve de Niven. Si $\\pi=\\frac ab$, on pose $f(x)=\\frac{x^n(a-bx)^n}{n!}$ et $I_n=\\int_0^\\pi f(x)\\sin x\\,dx$. Des intégrations par parties répétées montrent que $I_n$ est entier, car les dérivées de $f$ en $0$ et $\\pi$ le sont. Mais $0<I_n\\le\\pi\\frac{(\\pi a)^n}{n!}$, qui tend vers $0$ : contradiction pour $n$ grand.",
+    "en": "Niven's proof. If $\\pi=\\frac ab$, let $f(x)=\\frac{x^n(a-bx)^n}{n!}$ and $I_n=\\int_0^\\pi f(x)\\sin x\\,dx$. Repeated integration by parts shows that $I_n$ is an integer, since the derivatives of $f$ at $0$ and $\\pi$ are. But $0<I_n\\le\\pi\\frac{(\\pi a)^n}{n!}$, which tends to $0$: a contradiction for large $n$."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Proof that π is irrational (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Proof_that_π_is_irrational",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "integration-by-parts",
+      "tools": [
+        "integration-by-parts-trick",
+        "integer-squeeze",
+        "contradiction"
+      ],
+      "how": {
+        "fr": "Répétée, elle exprime $I_n$ avec des dérivées entières de $f$.",
+        "en": "Repeated, it expresses $I_n$ with integer derivatives of $f$."
+      }
+    },
+    {
+      "node": "exponential-series",
+      "tools": [
+        "comparison"
+      ],
+      "how": {
+        "fr": "$\\frac{(\\pi a)^n}{n!}$ est le terme d'une série convergente, donc tend vers 0.",
+        "en": "$\\frac{(\\pi a)^n}{n!}$ is the term of a convergent series, so it tends to 0."
+      }
+    }
+  ]
+}

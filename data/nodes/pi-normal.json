@@ -1,0 +1,43 @@
+{
+  "id": "pi-normal",
+  "kind": "conjecture",
+  "area": "beyond",
+  "level": "research",
+  "title": {
+    "fr": "$\\pi$ est un nombre normal",
+    "en": "$\\pi$ is a normal number"
+  },
+  "statement": {
+    "fr": "En base $10$, toute suite de $k$ chiffres apparaît dans les décimales de $\\pi$ avec la fréquence $10^{-k}$ ; et de même dans toute base.",
+    "en": "In base $10$, every string of $k$ digits appears in the decimals of $\\pi$ with frequency $10^{-k}$; and likewise in every base."
+  },
+  "proof_idea": {
+    "fr": "Aucune preuve n'était connue en décembre 2026. On y croit parce que presque tous les réels sont normaux (Borel, 1909) et que les milliers de milliards de décimales calculées passent les tests statistiques.",
+    "en": "No proof was known in December 2026. People believe it because almost all real numbers are normal (Borel, 1909) and because the trillions of computed decimals pass the statistical tests."
+  },
+  "evidence": "conjecture",
+  "sources": [
+    {
+      "title": "Normal number (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Normal_number",
+      "kind": "encyclopedia"
+    },
+    {
+      "title": "Pi (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Pi",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "pi-irrational",
+      "tools": [
+        "special-case"
+      ],
+      "how": {
+        "fr": "Les décimales d'un rationnel sont périodiques : être irrationnel est nécessaire pour être normal.",
+        "en": "The decimals of a rational number are periodic: being irrational is necessary to be normal."
+      }
+    }
+  ]
+}

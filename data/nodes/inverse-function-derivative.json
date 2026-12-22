@@ -1,0 +1,38 @@
+{
+  "id": "inverse-function-derivative",
+  "kind": "theorem",
+  "area": "functions",
+  "level": "L1",
+  "title": {
+    "fr": "Dérivée de la fonction réciproque",
+    "en": "Derivative of the inverse function"
+  },
+  "statement": {
+    "fr": "Soit $f$ continue et strictement monotone sur un intervalle $I$. Elle réalise une bijection de $I$ sur l'intervalle $J=f(I)$, et $f^{-1}$ est continue sur $J$. Si $f$ est dérivable en $a\\in I$ et $f'(a)\\ne0$, alors $f^{-1}$ est dérivable en $f(a)$ et $(f^{-1})'(f(a))=\\frac1{f'(a)}$.",
+    "en": "Let $f$ be continuous and strictly monotone on an interval $I$. It is a bijection from $I$ onto the interval $J=f(I)$, and $f^{-1}$ is continuous on $J$. If $f$ is differentiable at $a\\in I$ and $f'(a)\\ne0$, then $f^{-1}$ is differentiable at $f(a)$ and $(f^{-1})'(f(a))=\\frac1{f'(a)}$."
+  },
+  "proof_idea": {
+    "fr": "L'image d'un intervalle par une fonction continue est un intervalle, et la réciproque, monotone et d'image un intervalle, est continue. Dans le taux d'accroissement de $f^{-1}$ on pose $x=f^{-1}(y)$ : il devient l'inverse de celui de $f$, et $x\\to a$ quand $y\\to f(a)$.",
+    "en": "The image of an interval under a continuous function is an interval, and the inverse, monotone with an interval as image, is continuous. In the difference quotient of $f^{-1}$ put $x=f^{-1}(y)$: it becomes the reciprocal of that of $f$, and $x\\to a$ as $y\\to f(a)$."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Inverse function rule (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Inverse_function_rule",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "intermediate-value-theorem",
+      "tools": [
+        "substitution"
+      ],
+      "how": {
+        "fr": "Il montre que $f(I)$ est un intervalle, d'où la continuité de $f^{-1}$.",
+        "en": "It shows that $f(I)$ is an interval, hence the continuity of $f^{-1}$."
+      }
+    }
+  ]
+}

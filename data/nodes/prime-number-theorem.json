@@ -1,0 +1,48 @@
+{
+  "id": "prime-number-theorem",
+  "kind": "theorem",
+  "area": "beyond",
+  "level": "research",
+  "title": {
+    "fr": "Théorème des nombres premiers",
+    "en": "Prime number theorem"
+  },
+  "statement": {
+    "fr": "Soit $\\pi(x)$ le nombre de nombres premiers inférieurs ou égaux à $x$. Alors $\\pi(x)\\sim\\frac x{\\ln x}$ quand $x\\to+\\infty$.",
+    "en": "Let $\\pi(x)$ be the number of primes at most $x$. Then $\\pi(x)\\sim\\frac x{\\ln x}$ as $x\\to+\\infty$."
+  },
+  "proof_idea": {
+    "fr": "Démontré en 1896 par Hadamard et par de La Vallée Poussin, indépendamment. La fonction $\\zeta(s)=\\sum n^{-s}$ se factorise sur les nombres premiers. Le point clé est que $\\zeta$ ne s'annule pas sur la droite $\\operatorname{Re}s=1$ ; l'analyse complexe en tire la répartition des nombres premiers.",
+    "en": "Proved in 1896 by Hadamard and by de la Vallée Poussin, independently. The function $\\zeta(s)=\\sum n^{-s}$ factors over the primes. The key point is that $\\zeta$ has no zero on the line $\\operatorname{Re}s=1$; complex analysis then gives the distribution of primes."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Prime number theorem (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Prime_number_theorem",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "riemann-series",
+      "tools": [
+        "complex-analysis"
+      ],
+      "how": {
+        "fr": "Elle définit $\\zeta(s)$ pour $\\operatorname{Re}s>1$, point de départ de la preuve.",
+        "en": "It defines $\\zeta(s)$ for $\\operatorname{Re}s>1$, the starting point of the proof."
+      }
+    },
+    {
+      "node": "absolute-convergence",
+      "tools": [
+        "complex-analysis"
+      ],
+      "how": {
+        "fr": "Elle permet de prendre $s$ complexe et de factoriser $\\zeta$ sur les nombres premiers.",
+        "en": "It allows complex $s$ and the factorisation of $\\zeta$ over the primes."
+      }
+    }
+  ]
+}

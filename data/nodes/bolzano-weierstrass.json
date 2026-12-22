@@ -1,0 +1,39 @@
+{
+  "id": "bolzano-weierstrass",
+  "kind": "theorem",
+  "area": "sequences",
+  "level": "L1",
+  "title": {
+    "fr": "Théorème de Bolzano-Weierstrass",
+    "en": "Bolzano–Weierstrass theorem"
+  },
+  "statement": {
+    "fr": "De toute suite réelle bornée on peut extraire une sous-suite convergente.",
+    "en": "Every bounded real sequence has a convergent subsequence."
+  },
+  "proof_idea": {
+    "fr": "On enferme la suite dans un segment et on le coupe en deux : une des moitiés contient une infinité de termes. On recommence dans cette moitié. On obtient des segments emboîtés dont la longueur tend vers $0$, et on choisit un terme de la suite dans chacun, avec des indices croissants.",
+    "en": "Enclose the sequence in a closed interval and cut it in half: one half contains infinitely many terms. Repeat inside that half. This gives nested intervals whose length tends to $0$; pick one term of the sequence in each, with increasing indices."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Bolzano–Weierstrass theorem (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Bolzano–Weierstrass_theorem",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "adjacent-sequences",
+      "tools": [
+        "bisection",
+        "subsequence-extraction"
+      ],
+      "how": {
+        "fr": "Les extrémités des segments emboîtés sont adjacentes : leur limite commune est celle de la sous-suite.",
+        "en": "The ends of the nested intervals are adjacent sequences: their common limit is that of the subsequence."
+      }
+    }
+  ]
+}

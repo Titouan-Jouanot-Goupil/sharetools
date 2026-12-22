@@ -1,0 +1,38 @@
+{
+  "id": "cauchy-schwarz-integral",
+  "kind": "theorem",
+  "area": "integrals",
+  "level": "L1",
+  "title": {
+    "fr": "Inégalité de Cauchy-Schwarz (intégrales)",
+    "en": "Cauchy–Schwarz inequality (integrals)"
+  },
+  "statement": {
+    "fr": "Si $f,g:[a,b]\\to\\mathbb{R}$ sont continues, $\\left(\\int_a^bfg\\right)^2\\le\\int_a^bf^2\\int_a^bg^2$.",
+    "en": "If $f,g:[a,b]\\to\\mathbb{R}$ are continuous, $\\left(\\int_a^bfg\\right)^2\\le\\int_a^bf^2\\int_a^bg^2$."
+  },
+  "proof_idea": {
+    "fr": "Pour tout réel $\\lambda$, $\\int_a^b(f+\\lambda g)^2\\ge0$. C'est un trinôme en $\\lambda$ toujours positif : son discriminant est négatif ou nul, ce qui est l'inégalité. Si $\\int g^2=0$, le trinôme est affine et positif, donc $\\int fg=0$.",
+    "en": "For every real $\\lambda$, $\\int_a^b(f+\\lambda g)^2\\ge0$. This is a quadratic in $\\lambda$ that is never negative: its discriminant is at most zero, which is the inequality. If $\\int g^2=0$, the expression is affine and non-negative, so $\\int fg=0$."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Cauchy–Schwarz inequality (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Cauchy–Schwarz_inequality",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "continuous-implies-integrable",
+      "tools": [
+        "discriminant"
+      ],
+      "how": {
+        "fr": "Les intégrales de $f^2$, $fg$ et $g^2$ existent : le trinôme en $\\lambda$ est bien défini.",
+        "en": "The integrals of $f^2$, $fg$ and $g^2$ exist: the quadratic in $\\lambda$ is well defined."
+      }
+    }
+  ]
+}

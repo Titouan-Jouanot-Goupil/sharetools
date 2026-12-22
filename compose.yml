@@ -1,0 +1,51 @@
+# The public site, and the service that publishes verified contributions. See docs/DEPLOY.md.
+services:
+  web:
+    build: {context: ., target: web}
+    restart: unless-stopped
+    ports: ["127.0.0.1:${HOST_PORT:-3040}:3000"]      # nginx with HTTPS is the way in
+    environment:
+      HOST: 0.0.0.0
+      BASE_PATH: ${BASE_PATH:-}
+      TRUST_PROXY: "true"
+      SHOW_PENDING: ${SHOW_PENDING:-true}
+      DB_FILE: /state/db/contributions.db
+      SITE_DIR: /state/site
+      REVIEWERS_FILE: /secrets/reviewers
+    volumes:
+      - db:/state/db
+      - site:/state/site:ro
+      - ./secrets/reviewers:/secrets/reviewers:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+
+  publisher:
+    build: {context: ., target: publisher}
+    restart: unless-stopped
+    profiles: [publish]                               # starts once REPO_URL and its key exist
+    environment:
+      REPO_URL: ${REPO_URL:-}
+      REPO_BRANCH: ${REPO_BRANCH:-main}
+      GIT_NAME: ${GIT_NAME:-ShareTools}
+      GIT_EMAIL: ${GIT_EMAIL:-sharetools@localhost}
+      SSH_KEY_FILE: /secrets/deploy_key
+      DB_FILE: /state/db/contributions.db
+      SITE_DIR: /state/site
+      WORK_DIR: /state/work
+    volumes:
+      - db:/state/db
+      - site:/state/site
+      - work:/state/work
+      - ./secrets/deploy_key:/secrets/deploy_key:ro
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+
+volumes:
+  db: {}
+  site: {}
+  work: {}

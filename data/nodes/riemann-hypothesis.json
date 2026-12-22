@@ -1,0 +1,44 @@
+{
+  "id": "riemann-hypothesis",
+  "kind": "theorem",
+  "area": "beyond",
+  "level": "research",
+  "title": {
+    "fr": "Hypothèse de Riemann",
+    "en": "Riemann hypothesis"
+  },
+  "statement": {
+    "fr": "Tous les zéros non triviaux de la fonction zêta de Riemann ont pour partie réelle $\\frac12$.",
+    "en": "All non-trivial zeros of the Riemann zeta function have real part $\\frac12$."
+  },
+  "proof_idea": {
+    "fr": "Énoncée par Riemann en 1859. En novembre 2026, Levent Alpöge a annoncé une preuve trouvée avec l'IA Claude, écrite et vérifiée dans l'assistant de preuve Lean. En décembre 2026, sa relecture par des mathématiciens était en cours : la machine a vérifié la preuve, mais les humains ne l'ont pas encore entièrement comprise. D'où la couleur verte.",
+    "en": "Stated by Riemann in 1859. In November 2026 Levent Alpöge announced a proof found with the AI Claude, written and checked in the Lean proof assistant. In December 2026 its review by mathematicians was under way: the machine has checked the proof, but humans have not fully understood it yet. Hence the green colour."
+  },
+  "evidence": "machine",
+  "sources": [
+    {
+      "title": "The Riemann Proof Atlas (arXiv 2612.08225)",
+      "url": "https://arxiv.org/abs/2612.08225",
+      "kind": "article"
+    },
+    {
+      "title": "Riemann hypothesis (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Riemann_hypothesis",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "riemann-series",
+      "tools": [
+        "needed-by-statement",
+        "complex-analysis"
+      ],
+      "how": {
+        "fr": "Elle définit $\\zeta(s)$ pour $\\operatorname{Re}s>1$, avant son prolongement au plan complexe.",
+        "en": "It defines $\\zeta(s)$ for $\\operatorname{Re}s>1$, before its extension to the complex plane."
+      }
+    }
+  ]
+}

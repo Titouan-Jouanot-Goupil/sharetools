@@ -72,3 +72,8 @@ button.main { background: var(--link); color: #fff; border-color: var(--link); }
 button:disabled { opacity: .5; cursor: not-allowed; }
 .shown:not(:empty) { max-width: 52rem; margin-top: 1rem; padding: .5rem 1rem; border: 1px solid var(--line); }
 .licence { padding: .75rem 1rem; font-size: .8rem; text-align: center; }
+.show-rests { display: none; }
+.js .show-rests { display: inline-flex; align-items: center; }
+.show-rests[aria-pressed="true"] { background: var(--link); color: #fff; border-color: var(--link); }
+.reading { list-style: decimal; }
+.why { margin: .3rem 0; font-weight: bold; }

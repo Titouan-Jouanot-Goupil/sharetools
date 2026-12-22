@@ -1,5 +1,6 @@
 // The HTML of the pages. Every link is relative; no inline script.
 import { escapeHtml as esc, parts, renderText } from '../lib/text.mjs';
+import { readingList } from '../lib/graph.mjs';
 import { TEXTS } from './texts.mjs';
 
 /** A title for the map's canvas, which cannot show KaTeX. */
@@ -52,13 +53,19 @@ export function card(node, graph, lang, page = '') {
   const leads = graph.usedBy.get(node.id).map(({ from, use }) => `<li>${link(from)}<div class="tools">${toolLinks(use.tools, graph, lang)}</div></li>`);
   const list = (items) => (items.length ? `<ul class="links">${items.join('')}</ul>` : `<p class="muted">${esc(t.nothing)}</p>`);
   const colour = graph.colour.get(node.id);
+  const { list: before, conjectures } = readingList(graph, node.id);
+  const step = ({ node: n, colour: c, tools }) => `<li>${link(n)} <span class="muted">(${mark(c, t)})</span>${tools.length ? `<div class="tools"><span class="muted">${esc(t.toolsUsed)}</span> ${toolLinks(tools, graph, lang)}</div>` : ''}</li>`;
+  const reading = before.length
+    ? `${conjectures.length ? `<p class="why">${esc(t.conjecturesFirst(conjectures.length))}</p><ul class="links conjectures">${conjectures.map(step).join('')}</ul>` : ''}<p class="muted small">${esc(t.restsOrder)}</p><ol class="links reading">${before.map(step).join('')}</ol><p><button type="button" class="show-rests" data-ids="${before.map((x) => x.node.id).join(' ')}" aria-pressed="false">${esc(t.showMap)}</button> <span class="hint small muted" hidden>${esc(t.showing(before.length))}</span></p>`
+    : `<p class="muted">${esc(t.nothingBefore)}</p>`;
   return `<article class="card" id="${node.id}" tabindex="-1">
 <h2>${renderText(node.title[lang])}</h2>
 ${node.contribution ? `<p class="banner ok">${esc(t.verifiedBy(node.contribution.by, node.contribution.verified))}</p>` : ''}
 <p class="facts">${mark(colour, t)} · ${esc(t.kinds[node.kind])} · ${esc(t.areas[node.area])} · ${esc(t.levels[node.level])}</p>
 <h3>${esc(t.statement)}</h3><div class="maths statement">${renderText(node.statement[lang])}</div>
 <h3>${esc(node.kind === 'conjecture' ? t.belief : t.idea)}</h3><div class="maths">${renderText(node.proof_idea[lang])}</div>
-<h3>${esc(t.rests)}</h3>${list(rests)}
+<h3>${esc(t.restsAll)}</h3>${reading}
+<h3>${esc(t.directly)}</h3>${list(rests)}
 <h3>${esc(t.leads)}</h3>${list(leads)}
 <h3>${esc(t.sources)}</h3><ul class="sources">${node.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener nofollow ugc">${esc(s.title)}</a></li>`).join('')}</ul>
 ${page ? '' : `<p><a href="contribute.html#edit=${node.id}">${esc(t.change)}</a></p>`}

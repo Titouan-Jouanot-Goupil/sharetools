@@ -24,10 +24,10 @@ visitor ── web ──> database (volume `db`)          reviewer ── web �
 3. Create the key of the public repository, and give it only to that repository (GitHub: Settings, Deploy keys, Add, tick **Allow write access**):
    ```
    ssh-keygen -t ed25519 -N "" -C sharetools-publisher -f secrets/deploy_key
-   chmod 644 secrets/deploy_key
+   [ "$(id -u)" = 1000 ] && chmod 600 secrets/deploy_key || chmod 644 secrets/deploy_key
    cat secrets/deploy_key.pub
    ```
-   The container's user must be able to read the key; keep the folder closed: `chmod 700 secrets`.
+   The container's user has the number 1000. If you have the same one, SSH refuses a key that others can read (600); otherwise the container must be able to read yours (644). Keep the folder closed: `chmod 700 secrets`.
 4. `docker compose --profile publish up -d`, then `docker compose logs -f publisher`: `site built from ...` means it reached the repository.
 
 If the branch is protected, allow this deploy key to bypass the rule, or set `REPO_BRANCH` to another branch and merge it yourself.

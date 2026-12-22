@@ -1,0 +1,27 @@
+{
+  "id": "real-completeness",
+  "kind": "axiom",
+  "area": "sequences",
+  "level": "L1",
+  "title": {
+    "fr": "Propriété de la borne supérieure",
+    "en": "Least upper bound property"
+  },
+  "statement": {
+    "fr": "Toute partie non vide et majorée de $\\mathbb{R}$ admet une borne supérieure dans $\\mathbb{R}$.",
+    "en": "Every non-empty subset of $\\mathbb{R}$ that is bounded above has a least upper bound in $\\mathbb{R}$."
+  },
+  "proof_idea": {
+    "fr": "Prise ici comme axiome des nombres réels ; elle se démontre si l'on construit $\\mathbb{R}$, par exemple avec les coupures de Dedekind.",
+    "en": "Taken here as an axiom of the real numbers; it is proved when $\\mathbb{R}$ is constructed, for example with Dedekind cuts."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Least-upper-bound property (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Least-upper-bound_property",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": []
+}

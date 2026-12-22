@@ -1,0 +1,7 @@
+{
+  "id": "integer-squeeze",
+  "name": {
+    "fr": "Entier strictement entre 0 et 1",
+    "en": "Integer strictly between 0 and 1"
+  }
+}

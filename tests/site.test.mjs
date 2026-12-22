@@ -29,6 +29,12 @@ test('the pages exist, with every result and tool', () => {
   }
 });
 
+test('every page names the licences, and contributors see theirs before they send', async () => {
+  for (const [name, html] of Object.entries(pages)) if (name !== 'index.html') assert.match(html, /rel="license">[^<]*CC BY-SA 4\.0[^<]*MIT/, name);
+  for (const lang of ['fr', 'en']) assert.match(pages[`${lang}/contribute.html`], /id="consent">[^<]*CC BY-SA 4\.0/);
+  assert.equal(JSON.parse(await readFile(path.join(out, 'graph.json'), 'utf8')).licence, 'CC-BY-SA-4.0');
+});
+
 test('every internal link and asset leads somewhere, no asset comes from elsewhere', () => {
   for (const [page, html] of Object.entries(pages)) {
     assert.doesNotMatch(html, /<(?:script|img|link)[^>]+(?:src|href)="(?:https?:|\/)/);

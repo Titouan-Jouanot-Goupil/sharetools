@@ -34,6 +34,7 @@ ${scripts.map((s) => `<script src="../assets/${s}" defer></script>`).join('\n')}
 <main>
 ${body}
 </main>
+<footer class="licence"><a href="${t.licenceUrl}" rel="license">${esc(t.licence)}</a></footer>
 </body>
 </html>
 `;
@@ -151,7 +152,8 @@ ${area('proof_idea', t.idea, 6, t.ideaHelp)}
 ${area('other-statement', t.other_statement, 4, '', other, false)}
 ${area('other-proof_idea', t.other_idea, 6, '', other, false)}</details>
 <div id="about-you"><label for="author">${esc(t.author)}</label><input id="author" maxlength="60" autocomplete="name">
-<label class="check"><input type="checkbox" id="consent"> ${esc(t.consent)}</label></div>
+<label class="check"><input type="checkbox" id="consent"> ${esc(t.consent)}</label>
+<p class="small"><a href="${t.licenceUrl}" target="_blank" rel="noopener">${esc(t.readLicence)}</a></p></div>
 <div class="actions"><button type="button" id="preview">${esc(t.preview)}</button><button type="submit" id="send" class="main">${esc(t.send)}</button>
 <span id="review-actions" hidden><button type="button" id="verify" class="main">${esc(t.verify)}</button> <button type="button" id="refuse">${esc(t.refuse)}</button><label for="note">${esc(t.refuseNote)}</label><input id="note" maxlength="500"></span></div>
 <div id="result" role="status"></div>

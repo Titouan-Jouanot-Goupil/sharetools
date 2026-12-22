@@ -15,6 +15,13 @@ First version: about 50 results of first- and second-year university analysis, p
 
 Anyone can propose a result or a change on the site. It is kept on the server, shown with a "not verified yet" banner, until a reviewer verifies it. Then the publisher adds it to `data/`, commits and pushes it here, and the map shows it with a "verified contribution" banner. How to host all this: `docs/DEPLOY.md`.
 
+## Licences
+
+- **Content** (`data/`: results, tools and their explanations): [CC BY-SA 4.0](LICENSE-CONTENT). Reuse it by crediting ShareTools and its contributors, and share what you adapt under the same licence. Whoever contributes accepts this licence.
+- **Code** (everything else): [MIT](LICENSE).
+
+KaTeX and Cytoscape.js are under their own MIT licences.
+
 ## Files
 
 - `data/`: the content, one JSON file per result and per tool (format: `docs/DATA.md`)

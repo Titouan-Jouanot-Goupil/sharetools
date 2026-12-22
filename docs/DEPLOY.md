@@ -18,7 +18,7 @@ visitor ── web ──> database (volume `db`)          reviewer ── web �
    ```
    mkdir -p secrets && touch secrets/reviewers
    docker compose build
-   docker compose run --rm --no-deps --user "$(id -u):$(id -g)" -v "$PWD/secrets:/secrets" web node scripts/reviewer.mjs add YOUR_NAME
+   docker compose run --rm --no-deps --user "$(id -u):$(id -g)" -v "$PWD/secrets:/edit" -e REVIEWERS_FILE=/edit/reviewers web node scripts/reviewer.mjs add YOUR_NAME
    docker compose up -d
    ```
 3. Create the key of the public repository, and give it only to that repository (GitHub: Settings, Deploy keys, Add, tick **Allow write access**):
@@ -47,7 +47,7 @@ location /sharetools/ {
 
 ## Reviewing
 
-Open `/fr/review.html` or `/en/review.html` with a token. Check the mathematics, complete the missing language, then **Verify and publish**. `node scripts/reviewer.mjs remove NAME` takes a token away at once.
+Open `/fr/review.html` or `/en/review.html` with a token. Check the mathematics, complete the missing language, then **Verify and publish**. The command of step 2 with `remove NAME` instead of `add YOUR_NAME` takes a token away at once.
 
 ## For MathsEditor
 

@@ -22,7 +22,7 @@ export async function build(data = 'data', out = 'out') {
   await cp('node_modules/katex/dist/katex.min.css', path.join(assets, 'katex/katex.min.css'));
   await cp('node_modules/katex/dist/fonts', path.join(assets, 'katex/fonts'), { recursive: true, filter: (f) => !/\.(ttf|woff)$/.test(f) });
   await writeFile(path.join(out, 'index.html'), startPage());
-  await writeFile(path.join(out, 'graph.json'), JSON.stringify({ nodes, tools }));      // for the server, and for MathsEditor
+  await writeFile(path.join(out, 'graph.json'), JSON.stringify({ licence: 'CC-BY-SA-4.0', nodes, tools }));      // for the server, and for MathsEditor
   for (const lang of LANGS) {
     await mkdir(path.join(out, lang), { recursive: true });
     await writeFile(path.join(out, lang, 'index.html'), mapPage(graph, lang));

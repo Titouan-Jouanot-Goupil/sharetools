@@ -1,0 +1,73 @@
+{
+  "id": "power-series-radius",
+  "kind": "theorem",
+  "area": "series",
+  "level": "L2",
+  "title": {
+    "fr": "Rayon de convergence d'une série entière",
+    "en": "Radius of convergence of a power series"
+  },
+  "statement": {
+    "fr": "Soit $(a_n)$ une suite complexe. Il existe un unique $R\\in[0,+\\infty]$ tel que $\\sum a_nz^n$ converge absolument si $|z|<R$ et diverge si $|z|>R$. Si $|z|=R$, tout est possible.",
+    "en": "Let $(a_n)$ be a complex sequence. There is a unique $R\\in[0,+\\infty]$ such that $\\sum a_nz^n$ converges absolutely if $|z|<R$ and diverges if $|z|>R$. If $|z|=R$, anything can happen."
+  },
+  "proof_idea": {
+    "fr": "Lemme d'Abel : si $(a_nr^n)$ est bornée par $M$ et $|z|<r$, alors $|a_nz^n|\\le M\\left(\\frac{|z|}r\\right)^n$, terme d'une série géométrique convergente. On prend pour $R$ la borne supérieure des $r\\ge0$ tels que $(a_nr^n)$ soit bornée. Au-delà de $R$ le terme général n'est même pas borné.",
+    "en": "Abel's lemma: if $(a_nr^n)$ is bounded by $M$ and $|z|<r$, then $|a_nz^n|\\le M\\left(\\frac{|z|}r\\right)^n$, the term of a convergent geometric series. Take for $R$ the supremum of the $r\\ge0$ such that $(a_nr^n)$ is bounded. Beyond $R$ the general term is not even bounded."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Radius of convergence (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Radius_of_convergence",
+      "kind": "encyclopedia"
+    },
+    {
+      "title": "Power series (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Power_series",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "geometric-series",
+      "tools": [
+        "comparison"
+      ],
+      "how": {
+        "fr": "Elle majore $|a_nz^n|$ dès que $|z|<r$.",
+        "en": "It bounds $|a_nz^n|$ as soon as $|z|<r$."
+      }
+    },
+    {
+      "node": "positive-series-comparison",
+      "tools": [
+        "comparison"
+      ],
+      "how": {
+        "fr": "Elle donne la convergence de $\\sum|a_nz^n|$.",
+        "en": "It gives the convergence of $\\sum|a_nz^n|$."
+      }
+    },
+    {
+      "node": "absolute-convergence",
+      "tools": [
+        "special-case"
+      ],
+      "how": {
+        "fr": "La convergence absolue suffit pour que $\\sum a_nz^n$ converge.",
+        "en": "Absolute convergence is enough for $\\sum a_nz^n$ to converge."
+      }
+    },
+    {
+      "node": "real-completeness",
+      "tools": [
+        "definition-as-supremum"
+      ],
+      "how": {
+        "fr": "$R$ est défini comme une borne supérieure, qui existe.",
+        "en": "$R$ is defined as a supremum, which exists."
+      }
+    }
+  ]
+}

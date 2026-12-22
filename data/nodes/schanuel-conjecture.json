@@ -1,0 +1,38 @@
+{
+  "id": "schanuel-conjecture",
+  "kind": "theorem",
+  "area": "beyond",
+  "level": "research",
+  "title": {
+    "fr": "Conjecture de Schanuel",
+    "en": "Schanuel's conjecture"
+  },
+  "statement": {
+    "fr": "Si $z_1,\\dots,z_n$ sont des nombres complexes linéairement indépendants sur $\\mathbb{Q}$, alors le corps $\\mathbb{Q}(z_1,\\dots,z_n,e^{z_1},\\dots,e^{z_n})$ a un degré de transcendance au moins $n$ sur $\\mathbb{Q}$.",
+    "en": "If $z_1,\\dots,z_n$ are complex numbers that are linearly independent over $\\mathbb{Q}$, then the field $\\mathbb{Q}(z_1,\\dots,z_n,e^{z_1},\\dots,e^{z_n})$ has transcendence degree at least $n$ over $\\mathbb{Q}$."
+  },
+  "proof_idea": {
+    "fr": "Énoncée dans les années 1960. Le 12 décembre 2026, OpenAI a publié une preuve produite par une IA, avec une version formelle en Lean, qu'Andrew Sutherland a vérifiée de son côté. Aucune relecture complète par des mathématiciens n'était connue à cette date. D'où la couleur verte.",
+    "en": "Stated in the 1960s. On 12 December 2026 OpenAI published a proof produced by an AI, with a formal version in Lean, which Andrew Sutherland checked independently. No complete review by mathematicians was known at that date. Hence the green colour."
+  },
+  "evidence": "machine",
+  "sources": [
+    {
+      "title": "Schanuel's conjecture (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Schanuel's_conjecture",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "exponential-series",
+      "tools": [
+        "needed-by-statement"
+      ],
+      "how": {
+        "fr": "La même série définit $e^z$ pour $z$ complexe.",
+        "en": "The same series defines $e^z$ for complex $z$."
+      }
+    }
+  ]
+}

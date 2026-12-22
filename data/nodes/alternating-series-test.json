@@ -1,0 +1,39 @@
+{
+  "id": "alternating-series-test",
+  "kind": "theorem",
+  "area": "series",
+  "level": "L1",
+  "title": {
+    "fr": "Critère des séries alternées",
+    "en": "Alternating series test"
+  },
+  "statement": {
+    "fr": "Si $(a_n)$ est une suite réelle décroissante de limite $0$, alors $\\sum(-1)^na_n$ converge. De plus le reste vérifie $\\left|\\sum_{k=n+1}^{\\infty}(-1)^ka_k\\right|\\le a_{n+1}$.",
+    "en": "If $(a_n)$ is a decreasing real sequence with limit $0$, then $\\sum(-1)^na_n$ converges. Moreover the remainder satisfies $\\left|\\sum_{k=n+1}^{\\infty}(-1)^ka_k\\right|\\le a_{n+1}$."
+  },
+  "proof_idea": {
+    "fr": "On regarde séparément les sommes partielles de rang pair, qui décroissent, et celles de rang impair, qui croissent. Leur différence est $a_{2n+1}\\to0$. La somme est toujours comprise entre deux sommes partielles consécutives, d'où la majoration du reste.",
+    "en": "Look separately at the partial sums of even rank, which decrease, and those of odd rank, which increase. Their difference is $a_{2n+1}\\to0$. The sum always lies between two consecutive partial sums, which bounds the remainder."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Alternating series test (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Alternating_series_test",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "adjacent-sequences",
+      "tools": [
+        "sum-splitting",
+        "monotone-bounded"
+      ],
+      "how": {
+        "fr": "Les sommes partielles paires et impaires sont deux suites adjacentes.",
+        "en": "The even and odd partial sums are two adjacent sequences."
+      }
+    }
+  ]
+}

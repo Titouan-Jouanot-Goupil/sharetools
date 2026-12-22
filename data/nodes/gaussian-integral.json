@@ -1,0 +1,68 @@
+{
+  "id": "gaussian-integral",
+  "kind": "calculation",
+  "area": "integrals",
+  "level": "L2",
+  "title": {
+    "fr": "Intégrale de Gauss",
+    "en": "Gaussian integral"
+  },
+  "statement": {
+    "fr": "$\\int_{-\\infty}^{+\\infty}e^{-x^2}\\,dx=\\sqrt\\pi$.",
+    "en": "$\\int_{-\\infty}^{+\\infty}e^{-x^2}\\,dx=\\sqrt\\pi$."
+  },
+  "proof_idea": {
+    "fr": "De $e^t\\ge1+t$ on tire, pour $0\\le x\\le\\sqrt n$, $\\left(1-\\frac{x^2}n\\right)^n\\le e^{-x^2}\\le\\left(1+\\frac{x^2}n\\right)^{-n}$. On intègre en posant $x=\\sqrt n\\cos\\theta$ à gauche et $x=\\sqrt n\\cot\\theta$ à droite : on trouve $\\sqrt n\\,W_{2n+1}$ et $\\sqrt n\\,W_{2n-2}$, qui tendent tous deux vers $\\frac{\\sqrt\\pi}2$. Autre preuve célèbre : élever l'intégrale au carré et passer en coordonnées polaires.",
+    "en": "From $e^t\\ge1+t$ we get, for $0\\le x\\le\\sqrt n$, $\\left(1-\\frac{x^2}n\\right)^n\\le e^{-x^2}\\le\\left(1+\\frac{x^2}n\\right)^{-n}$. Integrate, putting $x=\\sqrt n\\cos\\theta$ on the left and $x=\\sqrt n\\cot\\theta$ on the right: this gives $\\sqrt n\\,W_{2n+1}$ and $\\sqrt n\\,W_{2n-2}$, which both tend to $\\frac{\\sqrt\\pi}2$. Another famous proof: square the integral and use polar coordinates."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Gaussian integral (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Gaussian_integral",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "convexity-tangent-inequality",
+      "tools": [
+        "bounding"
+      ],
+      "how": {
+        "fr": "L'inégalité $e^t\\ge1+t$ encadre $e^{-x^2}$ par des puissances.",
+        "en": "The inequality $e^t\\ge1+t$ brackets $e^{-x^2}$ by powers."
+      }
+    },
+    {
+      "node": "change-of-variable",
+      "tools": [
+        "substitution"
+      ],
+      "how": {
+        "fr": "Les deux bornes deviennent des intégrales de puissances de sinus.",
+        "en": "Both bounds become integrals of powers of sine."
+      }
+    },
+    {
+      "node": "wallis-integrals",
+      "tools": [
+        "limit-interchange"
+      ],
+      "how": {
+        "fr": "Leur équivalent $\\sqrt{\\frac\\pi{2n}}$ donne la limite des deux bornes.",
+        "en": "Their equivalent $\\sqrt{\\frac\\pi{2n}}$ gives the limit of both bounds."
+      }
+    },
+    {
+      "node": "squeeze-theorem",
+      "tools": [
+        "bounding"
+      ],
+      "how": {
+        "fr": "L'intégrale est coincée entre deux suites de même limite.",
+        "en": "The integral is squeezed between two sequences with the same limit."
+      }
+    }
+  ]
+}

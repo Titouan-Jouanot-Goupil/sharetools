@@ -1,0 +1,44 @@
+{
+  "id": "prime-counting-error-bound",
+  "kind": "theorem",
+  "area": "beyond",
+  "level": "research",
+  "title": {
+    "fr": "Écart entre π(x) et li(x)",
+    "en": "Gap between π(x) and li(x)"
+  },
+  "statement": {
+    "fr": "$|\\pi(x)-\\operatorname{li}(x)|=O(\\sqrt x\\,\\ln x)$, où $\\operatorname{li}$ est le logarithme intégral.",
+    "en": "$|\\pi(x)-\\operatorname{li}(x)|=O(\\sqrt x\\,\\ln x)$, where $\\operatorname{li}$ is the logarithmic integral."
+  },
+  "proof_idea": {
+    "fr": "Helge von Koch a démontré en 1901 que l'hypothèse de Riemann entraîne cette majoration. Une formule explicite écrit l'erreur comme une somme sur les zéros de $\\zeta$ : si tous ont pour partie réelle $\\frac12$, chacun contribue de l'ordre de $\\sqrt x$. Ce résultat a donc la couleur de l'hypothèse de Riemann.",
+    "en": "Helge von Koch proved in 1901 that the Riemann hypothesis implies this bound. An explicit formula writes the error as a sum over the zeros of $\\zeta$: if they all have real part $\\frac12$, each contributes about $\\sqrt x$. So this result takes the colour of the Riemann hypothesis."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Riemann hypothesis (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Riemann_hypothesis",
+      "kind": "encyclopedia"
+    },
+    {
+      "title": "Prime number theorem (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Prime_number_theorem",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "riemann-hypothesis",
+      "tools": [
+        "complex-analysis",
+        "bounding"
+      ],
+      "how": {
+        "fr": "Elle place tous les zéros sur la droite $\\operatorname{Re}s=\\frac12$, ce qui limite l'erreur.",
+        "en": "It puts all the zeros on the line $\\operatorname{Re}s=\\frac12$, which limits the error."
+      }
+    }
+  ]
+}

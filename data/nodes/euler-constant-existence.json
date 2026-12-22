@@ -1,0 +1,49 @@
+{
+  "id": "euler-constant-existence",
+  "kind": "theorem",
+  "area": "series",
+  "level": "L1",
+  "title": {
+    "fr": "Existence de la constante d'Euler",
+    "en": "Existence of Euler's constant"
+  },
+  "statement": {
+    "fr": "La suite $H_n-\\ln n=\\sum_{k=1}^n\\frac1k-\\ln n$ converge. Sa limite est la constante d'Euler $\\gamma\\approx0{,}5772$.",
+    "en": "The sequence $H_n-\\ln n=\\sum_{k=1}^n\\frac1k-\\ln n$ converges. Its limit is Euler's constant $\\gamma\\approx0.5772$."
+  },
+  "proof_idea": {
+    "fr": "De $\\frac1{k+1}\\le\\int_k^{k+1}\\frac{dt}t\\le\\frac1k$ on tire deux choses : la suite $H_n-\\ln n$ décroît, et $H_n\\ge\\ln(n+1)$, donc elle reste positive. Elle converge.",
+    "en": "From $\\frac1{k+1}\\le\\int_k^{k+1}\\frac{dt}t\\le\\frac1k$ we get two things: the sequence $H_n-\\ln n$ decreases, and $H_n\\ge\\ln(n+1)$, so it stays positive. It converges."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Euler's constant (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Euler's_constant",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "series-integral-comparison",
+      "tools": [
+        "bounding",
+        "telescoping"
+      ],
+      "how": {
+        "fr": "L'encadrement de $\\frac1k$ par des intégrales compare $H_n$ à $\\ln n$.",
+        "en": "Bracketing $\\frac1k$ by integrals compares $H_n$ with $\\ln n$."
+      }
+    },
+    {
+      "node": "monotone-convergence",
+      "tools": [
+        "monotone-bounded"
+      ],
+      "how": {
+        "fr": "La suite est décroissante et minorée par 0.",
+        "en": "The sequence is decreasing and bounded below by 0."
+      }
+    }
+  ]
+}

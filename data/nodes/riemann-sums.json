@@ -1,0 +1,49 @@
+{
+  "id": "riemann-sums",
+  "kind": "theorem",
+  "area": "integrals",
+  "level": "L1",
+  "title": {
+    "fr": "Sommes de Riemann",
+    "en": "Riemann sums"
+  },
+  "statement": {
+    "fr": "Si $f:[0,1]\\to\\mathbb{R}$ est continue, alors $\\frac1n\\sum_{k=1}^nf\\left(\\frac kn\\right)\\to\\int_0^1f(t)\\,dt$.",
+    "en": "If $f:[0,1]\\to\\mathbb{R}$ is continuous, then $\\frac1n\\sum_{k=1}^nf\\left(\\frac kn\\right)\\to\\int_0^1f(t)\\,dt$."
+  },
+  "proof_idea": {
+    "fr": "L'écart est la somme des intégrales de $f\\left(\\frac kn\\right)-f(t)$ sur les intervalles $\\left[\\frac{k-1}n,\\frac kn\\right]$. Pour $n$ assez grand, chaque différence est plus petite que $\\varepsilon$, partout à la fois. L'écart total est donc au plus $\\varepsilon$.",
+    "en": "The gap is the sum of the integrals of $f\\left(\\frac kn\\right)-f(t)$ over the intervals $\\left[\\frac{k-1}n,\\frac kn\\right]$. For $n$ large enough each difference is smaller than $\\varepsilon$, everywhere at once. So the total gap is at most $\\varepsilon$."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Riemann sum (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Riemann_sum",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "heine-uniform-continuity",
+      "tools": [
+        "sum-splitting",
+        "bounding"
+      ],
+      "how": {
+        "fr": "Le même $\\varepsilon$ convient sur tous les petits intervalles.",
+        "en": "The same $\\varepsilon$ works on all the small intervals."
+      }
+    },
+    {
+      "node": "continuous-implies-integrable",
+      "tools": [
+        "needed-by-statement"
+      ],
+      "how": {
+        "fr": "L'intégrale de $f$ existe.",
+        "en": "The integral of $f$ exists."
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "e-as-limit",
+  "kind": "calculation",
+  "area": "sequences",
+  "level": "L1",
+  "title": {
+    "fr": "$\\left(1+\\frac1n\\right)^n$ tend vers $e$",
+    "en": "$\\left(1+\\frac1n\\right)^n$ tends to $e$"
+  },
+  "statement": {
+    "fr": "La suite $u_n=\\left(1+\\frac1n\\right)^n$, $n\\ge1$, est croissante et converge vers $e=\\sum_{k=0}^{\\infty}\\frac1{k!}$.",
+    "en": "The sequence $u_n=\\left(1+\\frac1n\\right)^n$, $n\\ge1$, is increasing and converges to $e=\\sum_{k=0}^{\\infty}\\frac1{k!}$."
+  },
+  "proof_idea": {
+    "fr": "On développe avec la formule du binôme : le terme d'indice $k$ vaut $\\frac1{k!}\\prod_{j<k}\\left(1-\\frac jn\\right)$. Il augmente avec $n$ et reste inférieur à $\\frac1{k!}$ : la suite est croissante et $u_n\\le e$. En ne gardant que les $m$ premiers termes et en faisant tendre $n$ vers l'infini, la limite est au moins $\\sum_{k\\le m}\\frac1{k!}$, pour tout $m$.",
+    "en": "Expand with the binomial formula: the term of index $k$ is $\\frac1{k!}\\prod_{j<k}\\left(1-\\frac jn\\right)$. It increases with $n$ and is at most $\\frac1{k!}$: the sequence is increasing and $u_n\\le e$. Keeping only the first $m$ terms and letting $n$ tend to infinity, the limit is at least $\\sum_{k\\le m}\\frac1{k!}$, for every $m$."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "E (mathematical constant) (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/E_(mathematical_constant)",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "monotone-convergence",
+      "tools": [
+        "monotone-bounded",
+        "series-expansion"
+      ],
+      "how": {
+        "fr": "La suite est croissante et majorée, donc converge.",
+        "en": "The sequence is increasing and bounded above, so it converges."
+      }
+    },
+    {
+      "node": "exponential-series",
+      "tools": [
+        "bounding"
+      ],
+      "how": {
+        "fr": "La somme $\\sum 1/k!$ vaut $e$ : elle majore la suite, et les sommes partielles minorent la limite.",
+        "en": "The sum $\\sum 1/k!$ equals $e$: it bounds the sequence above, and its partial sums bound the limit below."
+      }
+    }
+  ]
+}

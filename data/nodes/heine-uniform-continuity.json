@@ -1,0 +1,39 @@
+{
+  "id": "heine-uniform-continuity",
+  "kind": "theorem",
+  "area": "functions",
+  "level": "L2",
+  "title": {
+    "fr": "Théorème de Heine",
+    "en": "Heine–Cantor theorem"
+  },
+  "statement": {
+    "fr": "Toute fonction continue $f:[a,b]\\to\\mathbb{R}$ est uniformément continue : pour tout $\\varepsilon>0$ il existe $\\eta>0$ tel que $|x-y|\\le\\eta$ entraîne $|f(x)-f(y)|\\le\\varepsilon$ pour tous $x,y\\in[a,b]$.",
+    "en": "Every continuous function $f:[a,b]\\to\\mathbb{R}$ is uniformly continuous: for every $\\varepsilon>0$ there is $\\eta>0$ such that $|x-y|\\le\\eta$ implies $|f(x)-f(y)|\\le\\varepsilon$ for all $x,y\\in[a,b]$."
+  },
+  "proof_idea": {
+    "fr": "Sinon, il existe $\\varepsilon>0$ et des points $x_n,y_n$ avec $|x_n-y_n|\\le\\frac1n$ mais $|f(x_n)-f(y_n)|>\\varepsilon$. Une sous-suite de $(x_n)$ converge vers $c$, et la sous-suite correspondante de $(y_n)$ aussi. Par continuité en $c$, $f(x_n)-f(y_n)$ tend vers $0$ le long de cette sous-suite : contradiction.",
+    "en": "Otherwise there are $\\varepsilon>0$ and points $x_n,y_n$ with $|x_n-y_n|\\le\\frac1n$ but $|f(x_n)-f(y_n)|>\\varepsilon$. A subsequence of $(x_n)$ converges to $c$, and so does the matching subsequence of $(y_n)$. By continuity at $c$, $f(x_n)-f(y_n)$ tends to $0$ along it: a contradiction."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Heine–Cantor theorem (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Heine–Cantor_theorem",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "bolzano-weierstrass",
+      "tools": [
+        "contradiction",
+        "subsequence-extraction"
+      ],
+      "how": {
+        "fr": "Des contre-exemples supposés, on extrait une sous-suite qui converge dans le segment.",
+        "en": "From the supposed counterexamples, extract a subsequence that converges in the interval."
+      }
+    }
+  ]
+}

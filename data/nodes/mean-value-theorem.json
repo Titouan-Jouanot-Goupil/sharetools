@@ -1,0 +1,38 @@
+{
+  "id": "mean-value-theorem",
+  "kind": "theorem",
+  "area": "functions",
+  "level": "L1",
+  "title": {
+    "fr": "Théorème des accroissements finis",
+    "en": "Mean value theorem"
+  },
+  "statement": {
+    "fr": "Soit $f:[a,b]\\to\\mathbb{R}$, avec $a<b$, continue sur $[a,b]$ et dérivable sur $]a,b[$. Il existe $c\\in{]a,b[}$ tel que $f(b)-f(a)=f'(c)(b-a)$.",
+    "en": "Let $f:[a,b]\\to\\mathbb{R}$, with $a<b$, be continuous on $[a,b]$ and differentiable on $(a,b)$. There is $c\\in(a,b)$ with $f(b)-f(a)=f'(c)(b-a)$."
+  },
+  "proof_idea": {
+    "fr": "On retranche à $f$ la droite qui joint les deux extrémités du graphe : $g(x)=f(x)-f(a)-\\frac{f(b)-f(a)}{b-a}(x-a)$. Alors $g(a)=g(b)=0$, et un point où $g'$ s'annule convient.",
+    "en": "Subtract from $f$ the line joining the two ends of the graph: $g(x)=f(x)-f(a)-\\frac{f(b)-f(a)}{b-a}(x-a)$. Then $g(a)=g(b)=0$, and a point where $g'$ vanishes works."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Mean value theorem (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Mean_value_theorem",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "rolle-theorem",
+      "tools": [
+        "auxiliary-function"
+      ],
+      "how": {
+        "fr": "On l'applique à $f$ moins sa corde.",
+        "en": "Apply it to $f$ minus its chord."
+      }
+    }
+  ]
+}

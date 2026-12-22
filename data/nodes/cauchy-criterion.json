@@ -1,0 +1,39 @@
+{
+  "id": "cauchy-criterion",
+  "kind": "theorem",
+  "area": "sequences",
+  "level": "L2",
+  "title": {
+    "fr": "Critère de Cauchy (complétude de R)",
+    "en": "Cauchy criterion (completeness of R)"
+  },
+  "statement": {
+    "fr": "Une suite réelle $(u_n)$ converge si et seulement si elle est de Cauchy : pour tout $\\varepsilon>0$, il existe $N$ tel que $|u_p-u_q|\\le\\varepsilon$ pour tous $p,q\\ge N$.",
+    "en": "A real sequence $(u_n)$ converges if and only if it is a Cauchy sequence: for every $\\varepsilon>0$ there is $N$ such that $|u_p-u_q|\\le\\varepsilon$ for all $p,q\\ge N$."
+  },
+  "proof_idea": {
+    "fr": "Une suite convergente est de Cauchy par l'inégalité triangulaire. Réciproquement, une suite de Cauchy est bornée, donc elle a une sous-suite convergente. Comme les termes sont tous proches les uns des autres à partir d'un certain rang, toute la suite suit la sous-suite.",
+    "en": "A convergent sequence is Cauchy by the triangle inequality. Conversely, a Cauchy sequence is bounded, so it has a convergent subsequence. Since all terms are close to each other from some rank on, the whole sequence follows the subsequence."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Cauchy sequence (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Cauchy_sequence",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "bolzano-weierstrass",
+      "tools": [
+        "subsequence-extraction",
+        "epsilon-definition"
+      ],
+      "how": {
+        "fr": "Une suite de Cauchy est bornée : une sous-suite converge et fournit la limite candidate.",
+        "en": "A Cauchy sequence is bounded: a subsequence converges and gives the candidate limit."
+      }
+    }
+  ]
+}

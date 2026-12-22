@@ -1,0 +1,49 @@
+{
+  "id": "taylor-integral-remainder",
+  "kind": "theorem",
+  "area": "integrals",
+  "level": "L1",
+  "title": {
+    "fr": "Formule de Taylor avec reste intégral",
+    "en": "Taylor's formula with integral remainder"
+  },
+  "statement": {
+    "fr": "Si $f$ est de classe $C^{n+1}$ sur un intervalle $I$ et $a,x\\in I$, alors $$f(x)=\\sum_{k=0}^n\\frac{f^{(k)}(a)}{k!}(x-a)^k+\\int_a^x\\frac{(x-t)^n}{n!}f^{(n+1)}(t)\\,dt.$$",
+    "en": "If $f$ is of class $C^{n+1}$ on an interval $I$ and $a,x\\in I$, then $$f(x)=\\sum_{k=0}^n\\frac{f^{(k)}(a)}{k!}(x-a)^k+\\int_a^x\\frac{(x-t)^n}{n!}f^{(n+1)}(t)\\,dt.$$"
+  },
+  "proof_idea": {
+    "fr": "Pour $n=0$, c'est $f(x)=f(a)+\\int_a^xf'$. On passe de $n$ à $n+1$ en intégrant le reste par parties, en prenant $-\\frac{(x-t)^{n+1}}{(n+1)!}$ comme primitive de $\\frac{(x-t)^n}{n!}$ : le terme tout intégré est le terme suivant de la somme.",
+    "en": "For $n=0$ this is $f(x)=f(a)+\\int_a^xf'$. To go from $n$ to $n+1$, integrate the remainder by parts, taking $-\\frac{(x-t)^{n+1}}{(n+1)!}$ as antiderivative of $\\frac{(x-t)^n}{n!}$: the boundary term is the next term of the sum."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Taylor's theorem (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Taylor's_theorem",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "integration-by-parts",
+      "tools": [
+        "integration-by-parts-trick",
+        "induction"
+      ],
+      "how": {
+        "fr": "Chaque intégration par parties fait apparaître le terme suivant de la formule.",
+        "en": "Each integration by parts brings out the next term of the formula."
+      }
+    },
+    {
+      "node": "fundamental-theorem-calculus",
+      "tools": [
+        "special-case"
+      ],
+      "how": {
+        "fr": "C'est le cas $n=0$, point de départ de la récurrence.",
+        "en": "It is the case $n=0$, the start of the induction."
+      }
+    }
+  ]
+}

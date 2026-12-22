@@ -1,0 +1,38 @@
+{
+  "id": "convexity-tangent-inequality",
+  "kind": "theorem",
+  "area": "functions",
+  "level": "L1",
+  "title": {
+    "fr": "Une fonction convexe est au-dessus de ses tangentes",
+    "en": "A convex function lies above its tangents"
+  },
+  "statement": {
+    "fr": "Soit $f$ dérivable sur un intervalle $I$, avec $f'$ croissante ($f$ est alors convexe). Pour tous $x,y\\in I$, $f(y)\\ge f(x)+f'(x)(y-x)$. En particulier $e^t\\ge1+t$ pour tout réel $t$.",
+    "en": "Let $f$ be differentiable on an interval $I$, with $f'$ increasing ($f$ is then convex). For all $x,y\\in I$, $f(y)\\ge f(x)+f'(x)(y-x)$. In particular $e^t\\ge1+t$ for every real $t$."
+  },
+  "proof_idea": {
+    "fr": "On écrit $f(y)-f(x)=f'(c)(y-x)$ avec $c$ entre $x$ et $y$. Comme $f'$ est croissante, $f'(c)-f'(x)$ a le signe de $y-x$, donc $(f'(c)-f'(x))(y-x)\\ge0$. L'inégalité sur l'exponentielle est la tangente en $0$.",
+    "en": "Write $f(y)-f(x)=f'(c)(y-x)$ with $c$ between $x$ and $y$. Since $f'$ is increasing, $f'(c)-f'(x)$ has the sign of $y-x$, so $(f'(c)-f'(x))(y-x)\\ge0$. The inequality for the exponential is the tangent at $0$."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Convex function (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Convex_function",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "mean-value-theorem",
+      "tools": [
+        "bounding"
+      ],
+      "how": {
+        "fr": "Il compare la pente de la corde à la dérivée en $x$.",
+        "en": "It compares the slope of the chord with the derivative at $x$."
+      }
+    }
+  ]
+}

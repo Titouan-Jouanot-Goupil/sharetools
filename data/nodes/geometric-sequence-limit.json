@@ -1,0 +1,39 @@
+{
+  "id": "geometric-sequence-limit",
+  "kind": "theorem",
+  "area": "sequences",
+  "level": "L1",
+  "title": {
+    "fr": "Limite d'une suite géométrique",
+    "en": "Limit of a geometric sequence"
+  },
+  "statement": {
+    "fr": "Soit $q\\in\\mathbb{R}$. Si $|q|<1$, alors $q^n\\to0$. Si $q=1$, $q^n\\to1$. Si $q>1$, $q^n\\to+\\infty$. Si $q\\le-1$, la suite $(q^n)$ n'a pas de limite.",
+    "en": "Let $q\\in\\mathbb{R}$. If $|q|<1$, then $q^n\\to0$. If $q=1$, $q^n\\to1$. If $q>1$, $q^n\\to+\\infty$. If $q\\le-1$, the sequence $(q^n)$ has no limit."
+  },
+  "proof_idea": {
+    "fr": "Pour $|q|<1$, la suite $|q|^n$ décroît et reste positive, donc elle converge vers un réel $\\ell$. En passant à la limite dans $|q|^{n+1}=|q|\\cdot|q|^n$, on trouve $\\ell=|q|\\ell$, donc $\\ell=0$. Pour $q>1$, on applique ce résultat à $1/q$.",
+    "en": "For $|q|<1$, the sequence $|q|^n$ decreases and stays non-negative, so it converges to some real $\\ell$. Taking the limit in $|q|^{n+1}=|q|\\cdot|q|^n$ gives $\\ell=|q|\\ell$, hence $\\ell=0$. For $q>1$, apply this to $1/q$."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Geometric progression (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Geometric_progression",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "monotone-convergence",
+      "tools": [
+        "monotone-bounded",
+        "recurrence-relation"
+      ],
+      "how": {
+        "fr": "La limite existe ; la relation de récurrence donne alors sa valeur.",
+        "en": "The limit exists; the recurrence relation then gives its value."
+      }
+    }
+  ]
+}

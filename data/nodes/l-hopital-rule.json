@@ -1,0 +1,38 @@
+{
+  "id": "l-hopital-rule",
+  "kind": "theorem",
+  "area": "functions",
+  "level": "L1",
+  "title": {
+    "fr": "Règle de L'Hôpital",
+    "en": "L'Hôpital's rule"
+  },
+  "statement": {
+    "fr": "Soient $f,g$ dérivables sur $]a,b[$, avec $g'(x)\\ne0$ sur $]a,b[$, et $f(x)\\to0$, $g(x)\\to0$ quand $x\\to a^+$. Si $\\frac{f'(x)}{g'(x)}\\to\\ell$ quand $x\\to a^+$, avec $\\ell$ réel ou infini, alors $\\frac{f(x)}{g(x)}\\to\\ell$.",
+    "en": "Let $f,g$ be differentiable on $(a,b)$, with $g'(x)\\ne0$ on $(a,b)$, and $f(x)\\to0$, $g(x)\\to0$ as $x\\to a^+$. If $\\frac{f'(x)}{g'(x)}\\to\\ell$ as $x\\to a^+$, with $\\ell$ real or infinite, then $\\frac{f(x)}{g(x)}\\to\\ell$."
+  },
+  "proof_idea": {
+    "fr": "On prolonge $f$ et $g$ par $0$ en $a$. Pour $x$ fixé, la fonction $t\\mapsto f(x)g(t)-g(x)f(t)$ est nulle en $a$ et en $x$ : sa dérivée s'annule en un point $c$ entre les deux, ce qui donne $\\frac{f(x)}{g(x)}=\\frac{f'(c)}{g'(c)}$. Quand $x\\to a$, $c\\to a$ aussi.",
+    "en": "Extend $f$ and $g$ by $0$ at $a$. For fixed $x$, the function $t\\mapsto f(x)g(t)-g(x)f(t)$ is zero at $a$ and at $x$: its derivative vanishes at some $c$ in between, which gives $\\frac{f(x)}{g(x)}=\\frac{f'(c)}{g'(c)}$. As $x\\to a$, $c\\to a$ too."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "L'Hôpital's rule (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/L'Hôpital's_rule",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "rolle-theorem",
+      "tools": [
+        "auxiliary-function"
+      ],
+      "how": {
+        "fr": "Une combinaison de $f$ et $g$ nulle aux deux bornes donne le point $c$ commun ; il montre aussi que $g(x)\\ne0$.",
+        "en": "A combination of $f$ and $g$ that is zero at both ends gives the common point $c$; it also shows that $g(x)\\ne0$."
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "squeeze-theorem",
+  "kind": "theorem",
+  "area": "sequences",
+  "level": "L1",
+  "title": {
+    "fr": "Théorème des gendarmes",
+    "en": "Squeeze theorem"
+  },
+  "statement": {
+    "fr": "Soient $(a_n)$, $(u_n)$, $(b_n)$ trois suites réelles telles que $a_n\\le u_n\\le b_n$ à partir d'un certain rang. Si $a_n\\to\\ell$ et $b_n\\to\\ell$ avec $\\ell\\in\\mathbb{R}$, alors $u_n\\to\\ell$.",
+    "en": "Let $(a_n)$, $(u_n)$, $(b_n)$ be real sequences with $a_n\\le u_n\\le b_n$ for all large enough $n$. If $a_n\\to\\ell$ and $b_n\\to\\ell$ with $\\ell\\in\\mathbb{R}$, then $u_n\\to\\ell$."
+  },
+  "proof_idea": {
+    "fr": "On revient à la définition : pour $\\varepsilon>0$, à partir d'un certain rang $a_n>\\ell-\\varepsilon$ et $b_n<\\ell+\\varepsilon$. Comme $u_n$ est entre les deux, $|u_n-\\ell|<\\varepsilon$. Rien d'autre que la définition de la limite n'est utilisé.",
+    "en": "Go back to the definition: for $\\varepsilon>0$, from some rank on, $a_n>\\ell-\\varepsilon$ and $b_n<\\ell+\\varepsilon$. Since $u_n$ lies between the two, $|u_n-\\ell|<\\varepsilon$. Nothing but the definition of a limit is used."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Squeeze theorem (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Squeeze_theorem",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": []
+}

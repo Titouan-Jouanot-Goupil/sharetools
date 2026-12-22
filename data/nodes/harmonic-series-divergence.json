@@ -1,0 +1,40 @@
+{
+  "id": "harmonic-series-divergence",
+  "kind": "theorem",
+  "area": "series",
+  "level": "L1",
+  "title": {
+    "fr": "Divergence de la série harmonique",
+    "en": "Divergence of the harmonic series"
+  },
+  "statement": {
+    "fr": "La série $\\sum_{n\\ge1}\\frac1n$ diverge : ses sommes partielles $H_n$ tendent vers $+\\infty$.",
+    "en": "The series $\\sum_{n\\ge1}\\frac1n$ diverges: its partial sums $H_n$ tend to $+\\infty$."
+  },
+  "proof_idea": {
+    "fr": "On regroupe les termes de $n+1$ à $2n$ : chacun des $n$ termes est au moins $\\frac1{2n}$, donc $H_{2n}-H_n\\ge\\frac12$. Les sommes partielles ne peuvent pas être de Cauchy. Comme elles sont croissantes, elles tendent vers $+\\infty$.",
+    "en": "Group the terms from $n+1$ to $2n$: each of these $n$ terms is at least $\\frac1{2n}$, so $H_{2n}-H_n\\ge\\frac12$. The partial sums cannot be Cauchy. Since they increase, they tend to $+\\infty$."
+  },
+  "evidence": "peer",
+  "sources": [
+    {
+      "title": "Harmonic series (mathematics) (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Harmonic_series_(mathematics)",
+      "kind": "encyclopedia"
+    }
+  ],
+  "uses": [
+    {
+      "node": "cauchy-criterion",
+      "tools": [
+        "sum-splitting",
+        "bounding",
+        "contradiction"
+      ],
+      "how": {
+        "fr": "Si la série convergeait, $H_{2n}-H_n$ tendrait vers 0 ; or il reste au moins $\\frac12$.",
+        "en": "If the series converged, $H_{2n}-H_n$ would tend to 0; but it stays at least $\\frac12$."
+      }
+    }
+  ]
+}

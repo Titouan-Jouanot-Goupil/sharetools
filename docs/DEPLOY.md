@@ -49,6 +49,10 @@ location /sharetools/ {
 
 Open `/fr/review.html` or `/en/review.html` with a token. Check the mathematics, complete the missing language, then **Verify and publish**. The command of step 2 with `remove NAME` instead of `add YOUR_NAME` takes a token away at once.
 
+### Withdrawing
+
+A published contribution can be taken back: under **Published** on the review page, write the reason and press **Withdraw** twice. The publisher then commits `Withdraw ID (contribution N)` with the reason and rebuilds the site. A new result is removed (with the tools only it added); a changed one goes back to the version before the contribution. It is refused, with the list, when other results rest on it (withdraw those first), or when the result was changed again since (withdraw the later change first). Nothing is erased from the database: `/contributions.html` shows it as withdrawn, with the reason and the date. An older database is widened by itself at start.
+
 ## For MathsEditor
 
 `graph.json` holds every result and tool and can be read from any site. `POST /api/contributions` (JSON, no account) accepts a contribution from any site too: it only adds to the reviewers' list.

@@ -128,7 +128,7 @@ export function contributionsPage(lang) {
 <p>${esc(t.contributionsIntro)}</p>
 <p><a class="action" href="contribute.html">${esc(t.contribute)}</a> <a href="review.html">${esc(t.review)}</a></p>
 <div id="items" aria-live="polite"></div>
-${data('strings', strings(lang, ['pending', 'verified', 'published', 'isChange', 'empty', 'offline', 'seen']))}
+${data('strings', strings(lang, ['pending', 'verified', 'published', 'isChange', 'empty', 'offline', 'seen', 'withdrawing', 'withdrawn', 'withdrawnOn']))}
 <template id="by" data-anonymous="${esc(t.byName('', '%d'))}" data-named="${esc(t.byName('%n', '%d'))}"></template>`;
   return layout({ lang, page: 'contributions.html', title: `${t.name} · ${t.contributions}`, body, scripts: ['common.js', 'contributions.js'] });
 }
@@ -183,7 +183,8 @@ export function reviewPage(lang) {
 <p>${esc(t.reviewIntro)}</p>
 <form id="enter" class="wide"><label for="token">${esc(t.token)}</label><input id="token" type="password" autocomplete="current-password" required><button type="submit">${esc(t.enter)}</button></form>
 <p id="message" role="status"></p><ul id="waiting" class="links"></ul>
-${data('strings', strings(lang, ['open', 'nothingToReview', 'failed', 'isChange', 'verified']))}`;
+<h2 id="published-title" hidden>${esc(t.publishedList)}</h2><ul id="published" class="links"></ul>
+${data('strings', strings(lang, ['open', 'nothingToReview', 'failed', 'isChange', 'verified', 'withdraw', 'withdrawReason', 'withdrawDone', 'withdrawing', 'sure']))}`;
   return layout({ lang, page: 'review.html', title: `${t.name} · ${t.review}`, body, scripts: ['common.js', 'review.js'] });
 }
 

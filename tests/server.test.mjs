@@ -4,7 +4,7 @@ import { access, cp, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { authorName, openStore, slug } from '../lib/contributions.mjs';
+import { authorName, fingerprint, openStore, slug } from '../lib/contributions.mjs';
 import { build } from '../scripts/build.mjs';
 import { hash } from '../server/auth.mjs';
 import { createPublisher } from '../server/publisher.mjs';
@@ -186,4 +186,73 @@ test('a push that fails is tried again, and a change made by hand in the reposit
 test('names and ids are made safe', () => {
   assert.equal(slug('Théorème de Cesàro : $\\frac1n$ !'), 'theoreme-de-cesaro');
   assert.equal(authorName('  Ada\nLovelace <x@y> '), 'Ada Lovelace xy');
+});
+
+const withdraw = (s, id, reason = 'wrong proof', headers = s.auth) => s.call('POST', `/api/review/${id}`, { action: 'withdraw', reason }, headers);
+
+test('only a reviewer withdraws, with a reason, and not what other results rest on', async (t) => {
+  const s = await start(t);
+  const id = s.store.add({ payload: complete(), base: null, author: 'Ada', lang: 'en' });
+  s.store.verify(id, complete(), 'prof');
+  assert.equal((await withdraw(s, id)).status, 409, 'not published yet');
+  s.store.published(id, 'abc');
+  assert.equal((await withdraw(s, id, 'x', {})).status, 401);
+  assert.equal((await withdraw(s, id, 'x', { authorization: 'Bearer wrong-token-wrong-token-wrong' })).status, 401);
+  assert.equal(s.store.get(id).status, 'published');
+  assert.equal((await withdraw(s, id, '  ')).status, 422);
+  const used = s.store.add({ payload: complete({ id: 'squeeze-theorem' }), base: 'x', author: 'Bob', lang: 'en' });
+  s.store.verify(used, complete({ id: 'squeeze-theorem' }), 'prof');
+  s.store.published(used, 'def');
+  const refused = await withdraw(s, used);
+  assert.equal(refused.status, 200, 'a change has its earlier version to go back to');
+  assert.equal(s.store.get(used).status, 'withdrawing');
+  assert.deepEqual((await withdraw(s, id)).json, { ok: true });
+  const listed = (await s.call('GET', '/api/contributions')).json.items.find((c) => c.id === id);
+  assert.equal(listed.status, 'withdrawing');
+  assert.equal(listed.withdrawn_reason, 'wrong proof');
+  assert.equal((await s.call('GET', '/api/review', null, s.auth)).json.published.length, 2);
+});
+
+test('a withdrawn result is removed, a changed one goes back, and what rests on it stops it', { skip: !hasGit && 'no git here' }, async (t) => {
+  const r = await remote();
+  const fresh = queue(r.store, complete());
+  const above = queue(r.store, complete({ id: 'above', uses: [{ node: 'sinc-limit', tools: ['bounding'], how: both('Uses it.') }] }));
+  const before = JSON.parse(r.git(r.bare, 'show', 'main:data/nodes/squeeze-theorem.json'));
+  await r.publisher.step();
+  const edited = queue(r.store, { ...complete({ id: 'squeeze-theorem' }), node: { ...before, statement: both('Changed.') } }, fingerprint(before));
+  await r.publisher.step();
+  assert.equal(JSON.parse(r.git(r.bare, 'show', 'main:data/nodes/squeeze-theorem.json')).statement.en, 'Changed.');
+
+  assert.equal(r.store.withdraw(fresh, 'prof', 'wrong licence'), true);
+  await r.publisher.step();
+  assert.equal(r.store.get(fresh).status, 'published', 'refused: "above" rests on it');
+  assert.match(r.store.get(fresh).error, /rest on it: above/);
+
+  r.store.withdraw(above, 'prof', 'wrong proof');
+  r.store.withdraw(fresh, 'prof', 'wrong licence');
+  r.store.withdraw(edited, 'prof', 'wrong statement');
+  assert.equal(await r.publisher.step(), 3);
+  assert.equal(r.git(r.bare, 'ls-tree', '--name-only', 'main', 'data/nodes/').includes('sinc-limit.json'), false);
+  assert.equal(r.git(r.bare, 'ls-tree', '--name-only', 'main', 'data/nodes/').includes('above.json'), false);
+  assert.deepEqual(JSON.parse(r.git(r.bare, 'show', 'main:data/nodes/squeeze-theorem.json')), before);
+  assert.match(r.git(r.bare, 'log', '-1', '--format=%B', 'main'), /^Withdraw /);
+  const row = r.store.get(fresh);
+  assert.deepEqual([row.status, row.withdrawn_reason, row.withdrawn_by, typeof row.withdrawn_at, row.payload.node.id], ['withdrawn', 'wrong licence', 'prof', 'string', 'sinc-limit']);
+  assert.doesNotMatch(await readFile(path.join(r.dir, 'site/current/fr/index.html'), 'utf8'), /id="sinc-limit"/);
+  r.store.close();
+});
+
+test('a database made before withdrawals is widened without losing a row', async () => {
+  const file = path.join(await temp(), 'old.db');
+  const { DatabaseSync } = await import('node:sqlite');
+  const old = new DatabaseSync(file);
+  old.exec(`CREATE TABLE contributions (id INTEGER PRIMARY KEY, status TEXT NOT NULL DEFAULT 'pending'
+    CHECK (status IN ('pending', 'verified', 'published', 'refused')), node_id TEXT NOT NULL, payload TEXT NOT NULL, base TEXT, author TEXT NOT NULL,
+    lang TEXT NOT NULL, created_at TEXT NOT NULL, reviewer TEXT, reviewed_at TEXT, note TEXT, commit_id TEXT, error TEXT) STRICT;
+    INSERT INTO contributions (status, node_id, payload, author, lang, created_at) VALUES ('published', 'n', '{"node":{}}', 'Ada', 'en', 'now')`);
+  old.close();
+  const store = openStore(file);
+  assert.equal(store.get(1).status, 'published');
+  assert.equal(store.withdraw(1, 'prof', 'why'), true);
+  store.close();
 });

@@ -4,7 +4,7 @@ import { createReadStream } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { authorName, contributionProblems, fingerprint, MAX_PENDING, openStore, tidy } from '../lib/contributions.mjs';
+import { authorName, clean, contributionProblems, dependentsOf, fingerprint, MAX_PENDING, openStore, tidy } from '../lib/contributions.mjs';
 import { graphOf } from '../lib/graph.mjs';
 import { LANGS, renderText } from '../lib/text.mjs';
 import { card } from '../site/pages.mjs';
@@ -70,7 +70,8 @@ export function createApp({ store, siteDir, basePath = '', reviewersFile = '', s
 
   const summary = (c, graph, lang) => ({
     id: c.id, status: c.status, node: c.node_id, author: c.author, created_at: c.created_at, verified_at: c.status === 'pending' ? null : c.reviewed_at,
-    commit: c.commit_id, change: Boolean(c.base), html: safeShow(c.payload, graph, lang),
+    commit: c.commit_id,
+    withdrawn_at: c.withdrawn_at, withdrawn_reason: c.withdrawn_reason, change: Boolean(c.base), html: safeShow(c.payload, graph, lang),
     title: renderText(c.payload.node.title[lang] ?? Object.values(c.payload.node.title)[0] ?? c.node_id),
   });
 
@@ -79,7 +80,7 @@ export function createApp({ store, siteDir, basePath = '', reviewersFile = '', s
     const route = `${request.method} ${url.pathname}`;
     const graph = await current();
     if (route === 'GET /api/contributions') {
-      const statuses = ['verified', 'published', ...(showPending ? ['pending'] : [])];
+      const statuses = ['verified', 'published', 'withdrawing', 'withdrawn', ...(showPending ? ['pending'] : [])];
       return { items: store.list(statuses).map((c) => summary(c, graph, lang)), waiting: store.count('pending') };
     }
     if (route === 'POST /api/preview' || route === 'POST /api/contributions') {
@@ -102,7 +103,8 @@ export function createApp({ store, siteDir, basePath = '', reviewersFile = '', s
       const reviewer = await reviewerOf(request, reviewersFile);
       if (!reviewer) throw new Refused(401, 'unknown reviewer token');
       if (request.method === 'GET' && !review[1]) {
-        return { reviewer, items: store.list(['pending', 'verified']).map((c) => ({ ...summary(c, graph, lang), error: c.error })) };
+        const full = (c) => ({ ...summary(c, graph, lang), error: c.error });
+        return { reviewer, items: store.list(['pending', 'verified']).map(full), published: store.list(['published', 'withdrawing']).map(full) };
       }
       const c = review[1] && store.get(Number(review[1]));
       if (!c) throw new Refused(404, 'no such contribution');
@@ -110,6 +112,14 @@ export function createApp({ store, siteDir, basePath = '', reviewersFile = '', s
       if (request.method === 'POST') {
         const input = await body(request);
         if (input.action === 'refuse') return { ok: store.refuse(c.id, reviewer, input.note) };
+        if (input.action === 'withdraw') {
+          if (c.status !== 'published') throw new Refused(409, 'only a published contribution can be withdrawn');
+          if (!clean(input.reason)) throw new Refused(422, 'the reason is required');
+          const rests = c.base ? [] : dependentsOf(graph, c.node_id);
+          if (rests.length) throw new Refused(422, `other results rest on it: ${rests.join(', ')}`, { dependents: rests });
+          if (!store.withdraw(c.id, reviewer, input.reason)) throw new Refused(409, 'it is no longer published');
+          return { ok: true };
+        }
         if (input.action === 'verify') {
           const payload = tidy(input);
           if (c.base && payload.node.id !== c.node_id) throw new Refused(422, 'the id of an existing result cannot change');

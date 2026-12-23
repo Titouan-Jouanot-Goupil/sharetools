@@ -5,7 +5,7 @@ import { mkdir, readdir, readFile, rename, rm, symlink, writeFile } from 'node:f
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
-import { contributionProblems, fingerprint, openStore } from '../lib/contributions.mjs';
+import { contributionProblems, dependentsOf, fingerprint, openStore } from '../lib/contributions.mjs';
 import { graphOf, loadGraph } from '../lib/graph.mjs';
 import { build } from '../scripts/build.mjs';
 import { check } from '../scripts/check.mjs';
@@ -48,6 +48,34 @@ export function createPublisher({ store, repoUrl, branch = 'main', workDir, site
     return git('rev-parse', 'HEAD');
   }
 
+  /** Takes one published contribution back: a new result is removed, a changed one returns to its earlier version. */
+  async function withdraw(c) {
+    const graph = graphOf(await loadGraph(data));
+    const { node, tools } = c.payload;
+    const file = `data/nodes/${node.id}.json`;
+    if (!c.commit_id) throw new Error('its commit is not known');
+    const then = await git('show', `${c.commit_id}:${file}`).catch(() => null);
+    const now = await readFile(path.join(repo, file), 'utf8').catch(() => null);
+    if (then === null || now === null || now.trim() !== then) throw new Error('the result changed in the repository since this contribution was published: withdraw the later change first');
+    if (c.base) {
+      await writeFile(path.join(repo, file), `${await git('show', `${c.commit_id}^:${file}`)}\n`);
+    } else {
+      const rests = dependentsOf(graph, node.id);
+      if (rests.length) throw new Error(`other results rest on it: ${rests.join(', ')}`);
+      await rm(path.join(repo, file));
+      const used = new Set(graph.nodes.filter((n) => n.id !== node.id).flatMap((n) => n.uses.flatMap((u) => u.tools)));
+      for (const t of tools) {
+        const added = await git('cat-file', '-e', `${c.commit_id}^:data/tools/${t.id}.json`).then(() => false, () => true);
+        if (added && !used.has(t.id)) await rm(path.join(data, 'tools', `${t.id}.json`), { force: true });
+      }
+    }
+    const { errors } = await check(data, { strict: true });
+    if (errors.length) throw new Error(errors.join('; '));
+    await git('add', '--all', '--', 'data/nodes', 'data/tools');
+    await git('commit', '--quiet', '-m', `Withdraw ${node.id} (contribution ${c.id})`, '-m', `Reason: ${c.withdrawn_reason}\nWithdrawn by: ${c.withdrawn_by}`);
+    return git('rev-parse', 'HEAD');
+  }
+
   /** The site of a commit, swapped in at once: a visitor never sees half of it. */
   async function site(commit) {
     await mkdir(siteDir, { recursive: true });
@@ -64,18 +92,20 @@ export function createPublisher({ store, repoUrl, branch = 'main', workDir, site
   }
 
   async function step() {
-    const waiting = store.list(['verified'], 50).reverse();
+    // Withdrawals newest first: what rests on a result goes before it.
+    const waiting = [...store.list(['verified'], 50).reverse(), ...store.list(['withdrawing'], 50)];
     await sync();
     const done = [];
     for (const c of waiting) {
       const start = await git('rev-parse', 'HEAD');
+      const taking = c.status === 'withdrawing';
       try {
-        done.push([c.id, await apply(c)]);
+        done.push([c.id, await (taking ? withdraw(c) : apply(c)), taking]);
       } catch (e) {
         await git('reset', '--quiet', '--hard', start);
         await git('clean', '-fdq');
-        store.sendBack(c.id, e.message);
-        log(`contribution ${c.id}: back to the reviewers: ${e.message}`);
+        if (taking) store.keepPublished(c.id, `not withdrawn: ${e.message}`); else store.sendBack(c.id, e.message);
+        log(`contribution ${c.id}: ${taking ? 'still published' : 'back to the reviewers'}: ${e.message}`);
       }
     }
     if (done.length) {
@@ -85,7 +115,7 @@ export function createPublisher({ store, repoUrl, branch = 'main', workDir, site
         for (const [id] of done) store.fail(id, `not pushed yet, tried again soon: ${String(e.stderr || e.message).trim()}`);
         throw e;
       }
-      for (const [id, commit] of done) store.published(id, commit);
+      for (const [id, commit, taking] of done) { if (taking) store.withdrawn(id); else store.published(id, commit); }
       log(`pushed ${done.length} contribution(s)`);
     }
     const head = await git('rev-parse', 'HEAD');
@@ -107,7 +137,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   let wait = 0;
   while (!stopping) {
     // New work at once; otherwise a look at the repository every ten minutes, for changes made by hand.
-    if (Date.now() > wait && (store.count('verified') || Date.now() - last > 600_000)) {
+    if (Date.now() > wait && (store.count('verified') || store.count('withdrawing') || Date.now() - last > 600_000)) {
       try { await publisher.step(); last = Date.now(); } catch (e) {
         console.error(`publisher: ${String(e.stderr || e.message).trim()}`);
         wait = Date.now() + 120_000;

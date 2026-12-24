@@ -11,13 +11,18 @@ First version: about 50 results of first- and second-year university analysis, p
 | Yellow | Would be proved if a result it rests on were proved |
 | Red | Conjecture: no proof, strong belief that it is true |
 
-## Contributions
+## How it is updated
 
-Anyone can propose a result or a change on the site. It is kept on the server, shown with a "not verified yet" banner, until a reviewer verifies it. Then the publisher adds it to `data/`, commits and pushes it here, and the map shows it with a "verified contribution" banner. How to host all this: `docs/DEPLOY.md`.
+The site is static: its content is `data/`, and an update is a commit there. Two features are in the code but **off**; `.env` turns each one on (then `docker compose up -d --build`):
+
+- `PAPERS=true`: once a week the server looks up recent journal articles on each result in [zbMATH Open](https://zbmath.org/) and lists them on its page. It adds reading, nothing else: a result, a proof or a colour only changes by a commit.
+- `CONTRIBUTIONS=true`: anyone can propose a result or a change on the site; a reviewer verifies it, and the publisher commits it here.
+
+How to host it: `docs/DEPLOY.md`.
 
 ## Licences
 
-- **Content** (`data/`: results, tools and their explanations): [CC BY-SA 4.0](LICENSE-CONTENT). Reuse it by crediting ShareTools and its contributors, and share what you adapt under the same licence. Whoever contributes accepts this licence.
+- **Content** (`data/`: results, tools and their explanations): [CC BY-SA 4.0](LICENSE-CONTENT). Reuse it by crediting ShareTools and its contributors, and share what you adapt under the same licence. Whoever contributes accepts this licence. The lists of papers come from zbMATH Open, under the same licence.
 - **Code** (everything else): [MIT](LICENSE).
 
 KaTeX and Cytoscape.js are under their own MIT licences.
@@ -26,7 +31,7 @@ KaTeX and Cytoscape.js are under their own MIT licences.
 
 - `data/`: the content, one JSON file per result and per tool (format: `docs/DATA.md`)
 - `scripts/check.mjs`: checks the content; `scripts/build.mjs`: builds the static site into `out/`
-- `server/`: the public server (contributions, reviews) and the publisher (commits and pushes)
+- `server/`: the public server, the weekly look-up of papers, and the contributions (reviews, publisher)
 - `site/`: the site's templates, styles and scripts. A result's panel lists everything it rests on as a reading list (`readingList` in `lib/graph.mjs`).
 
 Commands: `npm run check`, `npm test`, `npm run build`. Dependencies: KaTeX (formulas, rendered at build time) and Cytoscape.js (the map).

@@ -1,4 +1,30 @@
-# Hosting ShareTools with contributions
+# Hosting ShareTools
+
+1. `cp .env.example .env` and set `BASE_PATH`.
+2. `docker compose up -d --build`, then nginx (below).
+
+To update the site: `git pull && docker compose up -d --build`. `npm run build` also makes `out/`, which any static host can serve.
+
+Any change of `PAPERS` or `CONTRIBUTIONS` in `.env` needs `docker compose up -d --build`.
+
+**Papers** (`PAPERS=true`): `web` asks api.zbmath.org once a week, slowly (about ten minutes), and keeps the answer in the volume `db`. `docker compose logs web` says how many results have papers. When the service does not answer, the last lists stay. The look-up is by title: a few papers are beside the point, and results whose title is a formula have none.
+
+## nginx
+
+```
+location /sharetools/ {
+    proxy_pass http://127.0.0.1:3040;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    client_max_body_size 64k;
+}
+```
+
+## Turning contributions off
+
+On a server that ran them: `docker compose --profile publish down publisher`, set `CONTRIBUTIONS=false` (or remove the line), `docker compose up -d --build`. The volume `db` keeps every contribution, for the day they come back.
+
+# With contributions
 
 ```
 visitor ── web ──> database (volume `db`)          reviewer ── web ──> "verified"
@@ -13,7 +39,7 @@ visitor ── web ──> database (volume `db`)          reviewer ── web �
 
 ## First start
 
-1. `cp .env.example .env` and set `BASE_PATH` and `REPO_URL`.
+1. In `.env`: `CONTRIBUTIONS=true`, `REVIEWERS=./secrets/reviewers`, `REPO_URL`.
 2. Create the reviewers file and the first reviewer. The token is shown once:
    ```
    mkdir -p secrets && touch secrets/reviewers
@@ -32,17 +58,6 @@ visitor ── web ──> database (volume `db`)          reviewer ── web �
 
 If the branch is protected, allow this deploy key to bypass the rule, or set `REPO_BRANCH` to another branch and merge it yourself.
 
-## nginx
-
-```
-location /sharetools/ {
-    proxy_pass http://127.0.0.1:3040;
-    proxy_set_header Host $host;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    client_max_body_size 64k;
-}
-```
-
 `web` trusts the last address of `X-Forwarded-For` for its limits (10 contributions an hour per address): keep its port closed to the internet.
 
 ## Reviewing
@@ -55,4 +70,4 @@ A published contribution can be taken back: under **Published** on the review pa
 
 ## For MathsEditor
 
-`graph.json` holds every result and tool and can be read from any site. `POST /api/contributions` (JSON, no account) accepts a contribution from any site too: it only adds to the reviewers' list.
+`graph.json` holds every result and tool and can be read from any site. With contributions on, `POST /api/contributions` (JSON, no account) accepts a contribution from any site too: it only adds to the reviewers' list.

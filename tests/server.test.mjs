@@ -8,6 +8,7 @@ import { authorName, fingerprint, openStore, slug } from '../lib/contributions.m
 import { build } from '../scripts/build.mjs';
 import { hash } from '../server/auth.mjs';
 import { createPublisher } from '../server/publisher.mjs';
+import { createPapers, phrase, readAnswer, WEEK } from '../server/papers.mjs';
 import { createApp } from '../server/server.mjs';
 
 const TOKEN = 'a-reviewer-token-of-enough-length';
@@ -30,7 +31,7 @@ const complete = (over = {}) => {
 async function start(t, options = {}) {
   const dir = await temp();
   const site = path.join(dir, 'site');
-  await build('data', site);
+  await build('data', site, { contributions: true });
   const reviewersFile = path.join(dir, 'reviewers');
   await writeFile(reviewersFile, `prof ${hash(TOKEN)}\n`);
   const store = openStore(path.join(dir, 'c.db'));
@@ -255,4 +256,58 @@ test('a database made before withdrawals is widened without losing a row', async
   assert.equal(store.get(1).status, 'published');
   assert.equal(store.withdraw(1, 'prof', 'why'), true);
   store.close();
+});
+
+test('without contributions there are only pages', async (t) => {
+  const s = await start(t, { store: null });
+  assert.equal((await s.call('GET', '/fr/index.html')).status, 200);
+  assert.equal((await s.call('GET', '/health')).status, 200);
+  for (const [method, url, body] of [['GET', '/api/contributions'], ['GET', '/api/review'], ['GET', '/papers.json']]) assert.equal((await s.call(method, url, body)).status, 404, url);
+  assert.equal((await s.call('POST', '/api/contributions', good())).status, 405);
+  const site = path.join(s.dir, 'plain');
+  await build('data', site);
+  const pages = (await readFile(path.join(site, 'en/index.html'), 'utf8')) + await readFile(path.join(site, 'en/tools.html'), 'utf8');
+  assert.doesNotMatch(pages, /contribut(e|ions)\.html|papers/);
+  for (const gone of ['fr/contribute.html', 'fr/contributions.html', 'fr/review.html', 'assets/review.js', 'assets/papers.js']) await assert.rejects(access(path.join(site, gone)), gone);
+});
+
+const paper = (id, year, over = {}) => ({ document_type: { code: 'j' }, msc: [{ code: '26A24' }], zbmath_url: `https://zbmath.org/${id}`, title: { title: `Paper ${id}` }, year: String(year),
+  contributors: { authors: [{ name: 'Noether, E.' }] }, source: { source: `J. ${year}` }, ...over });
+
+test('reviewed papers: only journal articles, the newest first, nothing unsafe', () => {
+  const kept = readAnswer({ result: [paper(1, 2020), paper(2, 2025), paper(3, 2024, { document_type: { code: 'a' } }), paper(4, 2024, { zbmath_url: 'javascript:alert(1)' }), paper(6, 2026, { msc: [{ code: '62L10' }] }),
+    paper(5, 2023, { title: { title: 'zbMATH Open Web Interface contents unavailable due to conflicting licenses.' } })] });
+  assert.deepEqual(kept.map((p) => p.title), ['Paper 2', 'Paper 1']);
+  assert.deepEqual(kept[0], { title: 'Paper 2', authors: ['Noether, E.'], where: 'J. 2025', year: 2025, url: 'https://zbmath.org/2' });
+  assert.deepEqual(readAnswer(null), []);
+  assert.equal(phrase({ title: { en: 'Cauchy criterion (completeness of R)' } }), 'Cauchy criterion');
+  assert.equal(phrase({ title: { en: '$e$ is irrational' } }), null);
+});
+
+test('papers are looked up once a week, and a silent service loses nothing', async (t) => {
+  const file = path.join(await temp(), 'papers.json');
+  let time = new Date('2026-12-24T12:00:00Z');
+  let answer = () => ({ result: [paper(9, 2026)] });
+  const nodes = async () => [{ id: 'a', title: { en: 'Rolle' } }, { id: 'b', title: { en: '$x$' } }, { id: 'c', title: { en: 'Taylor' } }];
+  const papers = createPapers({ file, nodes, pause: 0, now: () => time, log: () => {}, fetchJson: async (url) => answer(url) });
+  assert.equal(await papers.due(), true);
+  await papers.update();
+  assert.deepEqual(Object.keys((await papers.read()).results), ['a', 'c']);
+  assert.equal(await papers.due(), false);
+  time = new Date(+time + WEEK);
+  assert.equal(await papers.due(), true);
+  answer = () => { throw new Error('down'); };
+  await assert.rejects(papers.update(), /down/);
+  assert.equal((await papers.read()).results.a.length, 1);
+  answer = (url) => { if (url.includes('Rolle')) throw new Error('down'); return { result: [] }; };
+  await papers.update();
+  assert.deepEqual(Object.keys((await papers.read()).results), ['a']);
+
+  const s = await start(t, { store: null, papers: papers.read });
+  const got = await s.call('GET', '/papers.json');
+  assert.equal(got.json.results.a[0].url, 'https://zbmath.org/9');
+  const site = path.join(s.dir, 'with');
+  await build('data', site, { papers: true });
+  assert.match(await readFile(path.join(site, 'en/index.html'), 'utf8'), /class="papers" data-id="rolle-theorem" hidden/);
+  await access(path.join(site, 'assets/papers.js'));
 });

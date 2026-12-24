@@ -5,10 +5,12 @@ import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { authorName, clean, contributionProblems, dependentsOf, fingerprint, MAX_PENDING, openStore, tidy } from '../lib/contributions.mjs';
+import { featuresOf } from '../lib/features.mjs';
 import { graphOf } from '../lib/graph.mjs';
 import { LANGS, renderText } from '../lib/text.mjs';
 import { card } from '../site/pages.mjs';
 import { reviewerOf } from './auth.mjs';
+import { createPapers } from './papers.mjs';
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2' };
 const HEADERS = {
@@ -20,7 +22,8 @@ const LIMITS = { preview: [60, 60_000], contribute: [10, 3_600_000], review: [20
 
 class Refused extends Error { constructor(status, message, extra = {}) { super(message); Object.assign(this, { status, extra }); } }
 
-export function createApp({ store, siteDir, basePath = '', reviewersFile = '', showPending = true, trustProxy = false }) {
+/** Without a `store` there are no contributions, and without `papers` (a function) no papers: only the pages. */
+export function createApp({ store = null, papers = null, siteDir, basePath = '', reviewersFile = '', showPending = true, trustProxy = false }) {
   const hits = new Map();
   let loaded = { mtime: 0, graph: null };
   /** Where the pages are: the last publication, or what the image was built with. */
@@ -155,7 +158,7 @@ export function createApp({ store, siteDir, basePath = '', reviewersFile = '', s
       if (!url.pathname.startsWith(`${basePath}/`)) throw new Refused(404, 'not found');
       url.pathname = url.pathname.slice(basePath.length);
       if (url.pathname === '/health') { await current(); send(200, { ok: true }); return; }
-      if (url.pathname.startsWith('/api/')) {
+      if (store && url.pathname.startsWith('/api/')) {
         if (!url.pathname.startsWith('/api/review')) shared = open;
         if (request.method === 'OPTIONS' && shared === open) {
           response.writeHead(204, { ...open, 'Access-Control-Allow-Headers': 'content-type', 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Max-Age': '86400' });
@@ -166,6 +169,12 @@ export function createApp({ store, siteDir, basePath = '', reviewersFile = '', s
         return;
       }
       if (!['GET', 'HEAD'].includes(request.method)) throw new Refused(405, 'not allowed');
+      if (papers && url.pathname === '/papers.json') {
+        const found = await papers();
+        if (!found) throw new Refused(404, 'not found');
+        send(200, found, open);
+        return;
+      }
       const { full, directory } = await file(url.pathname);
       if (directory && !url.pathname.endsWith('/')) { response.writeHead(308, { Location: `${basePath}${url.pathname}/` }); response.end(); return; }
       if (!full) throw new Refused(404, 'not found');
@@ -183,13 +192,22 @@ export function createApp({ store, siteDir, basePath = '', reviewersFile = '', s
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  const env = process.env;
-  const site = env.SITE_DIR ? path.join(env.SITE_DIR, 'current') : 'out';
-  const store = openStore(env.DB_FILE || 'contributions.db');
-  const siteDir = async () => ((await stat(path.join(site, 'graph.json')).catch(() => null)) ? site : 'out');
-  const server = createApp({ store, siteDir, basePath: (env.BASE_PATH ?? '').replace(/\/+$/, ''), reviewersFile: env.REVIEWERS_FILE,
+  const { env } = process;
+  const features = featuresOf(env);
+  const store = features.contributions ? openStore(env.DB_FILE || 'contributions.db') : null;
+  // With contributions, the site the publisher built last; otherwise always the one of this image.
+  const site = path.join(env.SITE_DIR || 'none', 'current');
+  const siteDir = async () => (store && (await stat(path.join(site, 'graph.json')).catch(() => null)) ? site : 'out');
+  const papers = features.papers ? createPapers({ file: env.PAPERS_FILE || 'papers.json',
+    nodes: async () => JSON.parse(await readFile(path.join(await siteDir(), 'graph.json'), 'utf8')).nodes }) : null;
+  const server = createApp({ store, papers: papers?.read, siteDir, basePath: (env.BASE_PATH ?? '').replace(/\/+$/, ''), reviewersFile: env.REVIEWERS_FILE,
     showPending: env.SHOW_PENDING !== 'false', trustProxy: env.TRUST_PROXY === 'true' });
   server.requestTimeout = 20_000;
-  server.listen(Number(env.PORT || 3000), env.HOST || '127.0.0.1', () => console.log(`listening on ${env.PORT || 3000}${env.BASE_PATH ?? ''}/`));
-  for (const signal of ['SIGTERM', 'SIGINT']) process.on(signal, () => server.close(() => { store.close(); process.exit(0); }));
+  server.listen(Number(env.PORT || 3000), env.HOST || '127.0.0.1', () => console.log(`listening on ${env.PORT || 3000}${env.BASE_PATH ?? ''}/ (contributions ${store ? 'on' : 'off'}, papers ${papers ? 'on' : 'off'})`));
+  if (papers) {
+    const look = async () => { try { if (await papers.due()) await papers.update(); } catch (e) { console.error(`papers: ${e.message}`); } };
+    look();
+    setInterval(look, 6 * 3_600_000).unref();
+  }
+  for (const signal of ['SIGTERM', 'SIGINT']) process.on(signal, () => { server.close(() => { store?.close(); process.exit(0); }); server.closeIdleConnections(); });
 }

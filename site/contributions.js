@@ -16,6 +16,7 @@
     const box = make('section', '', 'contribution');
     const by = $('by').dataset;
     box.append(make('p', t[c.status], `banner ${c.status === 'pending' ? '' : 'ok'}`));
+    if (c.withdrawn_at) box.append(make('p', t.withdrawnOn.replace('%d', () => date(c.withdrawn_at)).replace('%r', () => c.withdrawn_reason), 'banner'));
     const facts = make('p', (c.author ? by.named : by.anonymous).replace('%n', () => c.author).replace('%d', date(c.created_at)) + (c.change ? ` · ${t.isChange}` : ''), 'muted');
     if (c.status === 'published') facts.append(' · ', Object.assign(make('a', t.seen), { href: `index.html#${c.node}` }));
     const card = make('div', '');

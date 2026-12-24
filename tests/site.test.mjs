@@ -10,7 +10,7 @@ import { TEXTS } from '../site/texts.mjs';
 import { dataFolder, node, use } from './helpers.mjs';
 
 const out = await mkdtemp(path.join(tmpdir(), 'site-'));
-await build('data', out);
+await build('data', out, { contributions: true });
 const { nodes, tools } = await loadGraph('data');
 const files = (await readdir(out, { recursive: true })).map((f) => f.split(path.sep).join('/'));
 const pages = Object.fromEntries(await Promise.all(files.filter((f) => f.endsWith('.html')).map(async (f) => [f, await readFile(path.join(out, f), 'utf8')])));

@@ -1,10 +1,15 @@
-# The public site, and the service that publishes verified contributions. See docs/DEPLOY.md.
+# The public site; `publisher` serves only with CONTRIBUTIONS=true. See docs/DEPLOY.md.
+x-features: &features
+  CONTRIBUTIONS: ${CONTRIBUTIONS:-false}
+  PAPERS: ${PAPERS:-false}
+
 services:
   web:
-    build: {context: ., target: web}
+    build: {context: ., target: web, args: *features}
     restart: unless-stopped
     ports: ["127.0.0.1:${HOST_PORT:-3040}:3000"]      # nginx with HTTPS is the way in
     environment:
+      <<: *features
       HOST: 0.0.0.0
       BASE_PATH: ${BASE_PATH:-}
       TRUST_PROXY: "true"
@@ -12,20 +17,22 @@ services:
       DB_FILE: /state/db/contributions.db
       SITE_DIR: /state/site
       REVIEWERS_FILE: /secrets/reviewers
+      PAPERS_FILE: /state/db/papers.json
     volumes:
       - db:/state/db
       - site:/state/site:ro
-      - ./secrets/reviewers:/secrets/reviewers:ro
+      - ${REVIEWERS:-/dev/null}:/secrets/reviewers:ro
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     mem_limit: 256m
 
   publisher:
-    build: {context: ., target: publisher}
+    build: {context: ., target: publisher, args: *features}
     restart: unless-stopped
     profiles: [publish]                               # starts once REPO_URL and its key exist
     environment:
+      <<: *features
       REPO_URL: ${REPO_URL:-}
       REPO_BRANCH: ${REPO_BRANCH:-main}
       GIT_NAME: ${GIT_NAME:-ShareTools}

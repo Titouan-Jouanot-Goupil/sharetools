@@ -9,6 +9,9 @@ COPY site ./site
 COPY scripts ./scripts
 COPY server ./server
 COPY data ./data
+# What .env turns on changes the pages: docker compose up -d --build after a change.
+ARG CONTRIBUTIONS=false
+ARG PAPERS=false
 RUN node scripts/build.mjs && mkdir -p /state/db /state/site /state/work && chown -R node:node /state && chmod -R a+rX /app
 USER node
 

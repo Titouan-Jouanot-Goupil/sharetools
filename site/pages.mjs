@@ -12,7 +12,7 @@ export function plain(text) {
 
 const mark = (colour, t) => `<span class="mark ${colour}" aria-hidden="true"></span>${esc(t.colours[colour][0])}`;
 
-function layout({ lang, page, title, body, scripts = [] }) {
+function layout({ lang, page, title, body, scripts = [], features = {} }) {
   const t = TEXTS[lang];
   const other = lang === 'fr' ? 'en' : 'fr';
   const current = (p) => (p === page ? ' aria-current="page"' : '');
@@ -30,7 +30,7 @@ ${scripts.map((s) => `<script src="../assets/${s}" defer></script>`).join('\n')}
 <body>
 <header class="top">
 <a class="brand" href="index.html">${esc(t.name)}</a>
-<nav><a href="index.html"${current('index.html')}>${esc(t.map)}</a><a href="tools.html"${current('tools.html')}>${esc(t.tools)}</a><a href="contributions.html"${current('contributions.html')}>${esc(t.contributions)}</a><a href="contribute.html"${current('contribute.html')}>${esc(t.contribute)}</a><a href="../${other}/${page}" lang="${other}" hreflang="${other}" data-keep-hash>${esc(t.other)}</a></nav>
+<nav><a href="index.html"${current('index.html')}>${esc(t.map)}</a><a href="tools.html"${current('tools.html')}>${esc(t.tools)}</a>${features.contributions ? `<a href="contributions.html"${current('contributions.html')}>${esc(t.contributions)}</a><a href="contribute.html"${current('contribute.html')}>${esc(t.contribute)}</a>` : ''}<a href="../${other}/${page}" lang="${other}" hreflang="${other}" data-keep-hash>${esc(t.other)}</a></nav>
 </header>
 <main>
 ${body}
@@ -46,7 +46,7 @@ function toolLinks(ids, graph, lang) {
 }
 
 /** `page`: where the map is, when the card is shown on another page. */
-export function card(node, graph, lang, page = '') {
+export function card(node, graph, lang, page = '', features = {}) {
   const t = TEXTS[lang];
   const link = (n) => `<a href="${page}#${n.id}">${renderText(n.title[lang])}</a>`;
   const rests = node.uses.map((u) => `<li>${link(graph.node.get(u.node))}<div class="tools">${toolLinks(u.tools, graph, lang)}</div><p>${renderText(u.how[lang])}</p></li>`);
@@ -68,11 +68,12 @@ ${node.contribution ? `<p class="banner ok">${esc(t.verifiedBy(node.contribution
 <h3>${esc(t.directly)}</h3>${list(rests)}
 <h3>${esc(t.leads)}</h3>${list(leads)}
 <h3>${esc(t.sources)}</h3><ul class="sources">${node.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener nofollow ugc">${esc(s.title)}</a></li>`).join('')}</ul>
-${page ? '' : `<p><a href="contribute.html#edit=${node.id}">${esc(t.change)}</a></p>`}
+${features.papers && !page ? `<div class="papers" data-id="${node.id}" hidden><h3>${esc(t.papers)}</h3><p class="muted small">${esc(t.papersHelp)}</p><ul class="sources"></ul></div>` : ''}
+${page || !features.contributions ? '' : `<p><a href="contribute.html#edit=${node.id}">${esc(t.change)}</a></p>`}
 </article>`;
 }
 
-export function mapPage(graph, lang) {
+export function mapPage(graph, lang, features = {}) {
   const t = TEXTS[lang];
   const options = (pairs) => `<option value="">${esc(t.all)}</option>${pairs.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}`;
   const byName = (a, b) => a[1].localeCompare(b[1], lang);
@@ -94,16 +95,16 @@ export function mapPage(graph, lang) {
 <div class="stage">
 <div class="map-box"><div id="map" role="img" aria-label="${esc(t.mapLabel)}"></div><button type="button" id="fit">${esc(t.fit)}</button></div>
 <section class="cards" id="cards" aria-live="polite"><button type="button" id="close" hidden>${esc(t.close)}</button>
-${graph.nodes.map((n) => card(n, graph, lang)).join('\n')}
+${graph.nodes.map((n) => card(n, graph, lang, '', features)).join('\n')}
 </section>
 </div>
 <section class="legend"><h2>${esc(t.legend)}</h2><ul>${Object.keys(t.colours).map((c) => `<li>${mark(c, t)} <span class="muted">: ${esc(t.colours[c][1])}</span></li>`).join('')}</ul></section>
 <section class="list"><h2>${esc(t.results)}</h2><p id="none" hidden>${esc(t.none)}</p><ul id="results">${items.join('')}</ul></section>
 <script type="application/json" id="graph">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
-  return layout({ lang, page: 'index.html', title: `${t.name} · ${t.map}`, body, scripts: ['cytoscape.min.js', 'common.js', 'map.js'] });
+  return layout({ lang, page: 'index.html', title: `${t.name} · ${t.map}`, body, scripts: ['cytoscape.min.js', 'common.js', 'map.js', ...(features.papers ? ['papers.js'] : [])], features });
 }
 
-export function toolsPage(graph, lang) {
+export function toolsPage(graph, lang, features = {}) {
   const t = TEXTS[lang];
   const uses = new Map(graph.tools.map((x) => [x.id, []]));
   for (const n of graph.nodes) for (const u of n.uses) for (const id of u.tools) uses.get(id).push({ from: graph.node.get(u.node), to: n, how: u.how });
@@ -115,14 +116,14 @@ export function toolsPage(graph, lang) {
 ${sorted.map((x) => `<section class="tool-section" id="${x.id}"><h2>${renderText(x.name[lang])}</h2>${x.description ? `<p>${renderText(x.description[lang])}</p>` : ''}
 <p class="muted">${esc(uses.get(x.id).length ? t.used(uses.get(x.id).length) : t.unused)}</p>
 <ul class="links">${uses.get(x.id).map((u) => `<li>${link(u.from)} → ${link(u.to)}<p>${renderText(u.how[lang])}</p></li>`).join('')}</ul></section>`).join('\n')}`;
-  return layout({ lang, page: 'tools.html', title: `${t.name} · ${t.tools}`, body, scripts: ['common.js'] });
+  return layout({ lang, page: 'tools.html', title: `${t.name} · ${t.tools}`, body, scripts: ['common.js'], features });
 }
 
 /** The strings a script needs, as data. */
 const data = (id, value) => `<script type="application/json" id="${id}">${JSON.stringify(value).replace(/</g, '\\u003c')}</script>`;
 const strings = (lang, names) => Object.fromEntries(names.map((n) => [n, TEXTS[lang][n]]));
 
-export function contributionsPage(lang) {
+export function contributionsPage(lang, features) {
   const t = TEXTS[lang];
   const body = `<h1>${esc(t.contributions)}</h1>
 <p>${esc(t.contributionsIntro)}</p>
@@ -130,10 +131,10 @@ export function contributionsPage(lang) {
 <div id="items" aria-live="polite"></div>
 ${data('strings', strings(lang, ['pending', 'verified', 'published', 'isChange', 'empty', 'offline', 'seen', 'withdrawing', 'withdrawn', 'withdrawnOn']))}
 <template id="by" data-anonymous="${esc(t.byName('', '%d'))}" data-named="${esc(t.byName('%n', '%d'))}"></template>`;
-  return layout({ lang, page: 'contributions.html', title: `${t.name} · ${t.contributions}`, body, scripts: ['common.js', 'contributions.js'] });
+  return layout({ lang, page: 'contributions.html', title: `${t.name} · ${t.contributions}`, body, scripts: ['common.js', 'contributions.js'], features });
 }
 
-export function contributePage(graph, lang) {
+export function contributePage(graph, lang, features) {
   const t = TEXTS[lang];
   const other = lang === 'fr' ? 'en' : 'fr';
   const options = (o) => Object.entries(o).map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('');
@@ -174,10 +175,10 @@ ${area('other-proof_idea', t.other_idea, 6, '', other, false)}</details>
 <label>${esc(t.sourceKind)}<select class="kind">${options(t.sourceKinds)}</select></label><button type="button" class="remove">${esc(t.remove)}</button></div></template>
 <template id="new-tool"><div class="item row"><label>${esc(t.toolName)}<input class="name" lang="${lang}" maxlength="100" required></label><label>${esc(t.otherToolName)}<input class="other-name" lang="${other}" maxlength="100"></label><button type="button" class="remove">${esc(t.remove)}</button></div></template>
 ${data('strings', strings(lang, ['change', 'review', 'sent', 'seeAll', 'problems', 'failed', 'verifyDone', 'refuseDone', 'sure']))}`;
-  return layout({ lang, page: 'contribute.html', title: `${t.name} · ${t.contribute}`, body, scripts: ['common.js', 'contribute.js'] });
+  return layout({ lang, page: 'contribute.html', title: `${t.name} · ${t.contribute}`, body, scripts: ['common.js', 'contribute.js'], features });
 }
 
-export function reviewPage(lang) {
+export function reviewPage(lang, features) {
   const t = TEXTS[lang];
   const body = `<h1>${esc(t.review)}</h1>
 <p>${esc(t.reviewIntro)}</p>
@@ -185,7 +186,7 @@ export function reviewPage(lang) {
 <p id="message" role="status"></p><ul id="waiting" class="links"></ul>
 <h2 id="published-title" hidden>${esc(t.publishedList)}</h2><ul id="published" class="links"></ul>
 ${data('strings', strings(lang, ['open', 'nothingToReview', 'failed', 'isChange', 'verified', 'withdraw', 'withdrawReason', 'withdrawDone', 'withdrawing', 'sure']))}`;
-  return layout({ lang, page: 'review.html', title: `${t.name} · ${t.review}`, body, scripts: ['common.js', 'review.js'] });
+  return layout({ lang, page: 'review.html', title: `${t.name} · ${t.review}`, body, scripts: ['common.js', 'review.js'], features });
 }
 
 export const startPage = () => `<!doctype html>

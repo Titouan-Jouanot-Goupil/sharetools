@@ -6,6 +6,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { contributionProblems, dependentsOf, fingerprint, openStore } from '../lib/contributions.mjs';
+import { featuresOf } from '../lib/features.mjs';
 import { graphOf, loadGraph } from '../lib/graph.mjs';
 import { build } from '../scripts/build.mjs';
 import { check } from '../scripts/check.mjs';
@@ -13,7 +14,7 @@ import { check } from '../scripts/check.mjs';
 const run = promisify(execFile);
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 
-export function createPublisher({ store, repoUrl, branch = 'main', workDir, siteDir, name = 'ShareTools', email = 'sharetools@localhost', sshKey = '', log = console.log }) {
+export function createPublisher({ store, repoUrl, branch = 'main', workDir, siteDir, name = 'ShareTools', email = 'sharetools@localhost', sshKey = '', features = { contributions: true }, log = console.log }) {
   const repo = path.join(workDir, 'repo');
   const data = path.join(repo, 'data');
   const env = { ...process.env, GIT_TERMINAL_PROMPT: '0', GIT_AUTHOR_NAME: name, GIT_AUTHOR_EMAIL: email, GIT_COMMITTER_NAME: name, GIT_COMMITTER_EMAIL: email,
@@ -81,7 +82,7 @@ export function createPublisher({ store, repoUrl, branch = 'main', workDir, site
     await mkdir(siteDir, { recursive: true });
     const target = path.join(siteDir, commit);
     if (!(await readdir(siteDir)).includes(commit)) {
-      await build(data, `${target}.tmp`);
+      await build(data, `${target}.tmp`, features);
       await rename(`${target}.tmp`, target);
     }
     await rm(path.join(siteDir, 'next'), { force: true });
@@ -127,10 +128,11 @@ export function createPublisher({ store, repoUrl, branch = 'main', workDir, site
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const { env } = process;
+  if (!featuresOf(env).contributions) throw new Error('contributions are off (CONTRIBUTIONS in .env): stop this service with docker compose --profile publish down publisher');
   if (!env.REPO_URL) throw new Error('REPO_URL is not set');
   const store = openStore(env.DB_FILE);
   const publisher = createPublisher({ store, repoUrl: env.REPO_URL, branch: env.REPO_BRANCH || 'main', workDir: env.WORK_DIR, siteDir: env.SITE_DIR,
-    sshKey: env.SSH_KEY_FILE, name: env.GIT_NAME || 'ShareTools', email: env.GIT_EMAIL || 'sharetools@localhost' });
+    features: featuresOf(env), sshKey: env.SSH_KEY_FILE, name: env.GIT_NAME || 'ShareTools', email: env.GIT_EMAIL || 'sharetools@localhost' });
   let stopping = false;
   for (const signal of ['SIGTERM', 'SIGINT']) process.on(signal, () => { stopping = true; });
   let last = 0;

@@ -63,7 +63,8 @@ export function card(node, graph, lang, page = '', features = {}) {
 ${node.contribution ? `<p class="banner ok">${esc(t.verifiedBy(node.contribution.by, node.contribution.verified))}</p>` : ''}
 <p class="facts">${mark(colour, t)} · ${esc(t.kinds[node.kind])} · ${esc(t.areas[node.area])} · ${esc(t.levels[node.level])}</p>
 <h3>${esc(t.statement)}</h3><div class="maths statement">${renderText(node.statement[lang])}</div>
-<h3>${esc(node.kind === 'conjecture' ? t.belief : t.idea)}</h3><div class="maths">${renderText(node.proof_idea[lang])}</div>
+${page ? '' : `<p class="copy"><button type="button" class="copy-latex" data-latex="${esc(node.statement[lang])}" data-done="${esc(t.copied)}" hidden>${esc(t.copyLatex)}</button> <span role="status"></span></p>
+`}<h3>${esc(node.kind === 'conjecture' ? t.belief : t.idea)}</h3><div class="maths">${renderText(node.proof_idea[lang])}</div>
 <h3>${esc(t.restsAll)}</h3>${reading}
 <h3>${esc(t.directly)}</h3>${list(rests)}
 <h3>${esc(t.leads)}</h3>${list(leads)}

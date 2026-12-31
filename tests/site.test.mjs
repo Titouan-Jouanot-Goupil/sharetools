@@ -126,3 +126,11 @@ test('a yellow result names the conjectures it depends on, first', async () => {
   }
   assert.equal(readingList(graph, 'pi-normal').conjectures.length, 0);
 });
+
+test('every result gives the LaTeX source of its statement, exactly', async () => {
+  for (const lang of ['fr', 'en']) {
+    const html = await readFile(path.join(out, lang, 'index.html'), 'utf8');
+    const sources = [...html.matchAll(/data-latex="([^"]*)"/g)].map((m) => m[1].replace(/&#(\d+);/g, (_, c) => String.fromCharCode(c)));
+    assert.deepEqual(sources.sort(), nodes.map((n) => n.statement[lang]).sort());
+  }
+});

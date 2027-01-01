@@ -28,11 +28,12 @@ function layout({ lang, page, title, body, scripts = [], features = {} }) {
 ${scripts.map((s) => `<script src="../assets/${s}" defer></script>`).join('\n')}
 </head>
 <body>
+<a class="skip-link" href="#main-content">${esc(t.skipLink)}</a>
 <header class="top">
 <a class="brand" href="index.html">${esc(t.name)}</a>
 <nav><a href="index.html"${current('index.html')}>${esc(t.map)}</a><a href="tools.html"${current('tools.html')}>${esc(t.tools)}</a>${features.contributions ? `<a href="contributions.html"${current('contributions.html')}>${esc(t.contributions)}</a><a href="contribute.html"${current('contribute.html')}>${esc(t.contribute)}</a>` : ''}<a href="../${other}/${page}" lang="${other}" hreflang="${other}" data-keep-hash>${esc(t.other)}</a></nav>
 </header>
-<main>
+<main id="main-content">
 ${body}
 </main>
 <footer class="licence"><a href="${t.licenceUrl}" rel="license">${esc(t.licence)}</a></footer>
@@ -63,7 +64,8 @@ export function card(node, graph, lang, page = '', features = {}) {
 ${node.contribution ? `<p class="banner ok">${esc(t.verifiedBy(node.contribution.by, node.contribution.verified))}</p>` : ''}
 <p class="facts">${mark(colour, t)} · ${esc(t.kinds[node.kind])} · ${esc(t.areas[node.area])} · ${esc(t.levels[node.level])}</p>
 <h3>${esc(t.statement)}</h3><div class="maths statement">${renderText(node.statement[lang])}</div>
-<h3>${esc(node.kind === 'conjecture' ? t.belief : t.idea)}</h3><div class="maths">${renderText(node.proof_idea[lang])}</div>
+${page ? '' : `<p class="copy"><button type="button" class="copy-latex" data-latex="${esc(node.statement[lang])}" data-done="${esc(t.copied)}" hidden>${esc(t.copyLatex)}</button> <span role="status"></span></p>
+`}<h3>${esc(node.kind === 'conjecture' ? t.belief : t.idea)}</h3><div class="maths">${renderText(node.proof_idea[lang])}</div>
 <h3>${esc(t.restsAll)}</h3>${reading}
 <h3>${esc(t.directly)}</h3>${list(rests)}
 <h3>${esc(t.leads)}</h3>${list(leads)}
@@ -91,6 +93,7 @@ export function mapPage(graph, lang, features = {}) {
 <label>${esc(t.search)}<input type="search" id="search" autocomplete="off"></label>
 <label>${esc(t.area)}<select id="area">${options(Object.entries(t.areas))}</select></label>
 <label>${esc(t.tool)}<select id="tool">${options(graph.tools.map((x) => [x.id, plain(x.name[lang])]).sort(byName))}</select></label>
+<button type="button" id="reset">${esc(t.reset)}</button>
 </form>
 <div class="stage">
 <div class="map-box"><div id="map" role="img" aria-label="${esc(t.mapLabel)}"></div><button type="button" id="fit">${esc(t.fit)}</button></div>
@@ -193,7 +196,7 @@ export const startPage = () => `<!doctype html>
 <html lang="fr">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ShareTools</title>
 <link rel="stylesheet" href="assets/style.css"><script src="assets/start.js" defer></script></head>
-<body><main><h1>ShareTools</h1><p>${esc(TEXTS.fr.choose)} · <span lang="en">${esc(TEXTS.en.choose)}</span></p>
+<body><a class="skip-link" href="#main-content">${esc(TEXTS.fr.skipLink)}</a><main id="main-content"><h1>ShareTools</h1><p>${esc(TEXTS.fr.choose)} · <span lang="en">${esc(TEXTS.en.choose)}</span></p>
 <ul class="index"><li><a class="tool" href="fr/index.html" lang="fr">Français</a></li><li><a class="tool" href="en/index.html" lang="en">English</a></li></ul></main></body>
 </html>
 `;

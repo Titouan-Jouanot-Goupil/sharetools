@@ -29,6 +29,26 @@ test('the pages exist, with every result and tool', () => {
   }
 });
 
+test('map filters have localized reset buttons', () => {
+  for (const [lang, label] of [['fr', TEXTS.fr.reset], ['en', TEXTS.en.reset]]) {
+    const html = pages[`${lang}/index.html`];
+    assert.match(html, new RegExp(`<button type="button" id="reset">${label}</button>`));
+    assert.match(html, /id="search"/);
+    assert.match(html, /id="area"/);
+    assert.match(html, /id="tool"/);
+  }
+});
+
+test('every page has a localized skip link to its main content', () => {
+  for (const [page, html] of Object.entries(pages)) {
+    assert.match(html, /<a class="skip-link" href="#main-content">[^<]+<\/a>/, page);
+    assert.match(html, /<main id="main-content">/, page);
+    if (page !== 'index.html') assert.ok(html.indexOf('class="skip-link"') < html.indexOf('<header'), page);
+    if (page.startsWith('fr/')) assert.ok(html.includes('Aller au contenu principal'), page);
+    if (page.startsWith('en/')) assert.ok(html.includes('Skip to main content'), page);
+  }
+});
+
 test('every page names the licences, and contributors see theirs before they send', async () => {
   for (const [name, html] of Object.entries(pages)) if (name !== 'index.html') assert.match(html, /rel="license">[^<]*CC BY-SA 4\.0[^<]*MIT/, name);
   for (const lang of ['fr', 'en']) assert.match(pages[`${lang}/contribute.html`], /id="consent">[^<]*CC BY-SA 4\.0/);
@@ -125,4 +145,12 @@ test('a yellow result names the conjectures it depends on, first', async () => {
     assert.ok(card.includes('class="show-rests"'));
   }
   assert.equal(readingList(graph, 'pi-normal').conjectures.length, 0);
+});
+
+test('every result gives the LaTeX source of its statement, exactly', async () => {
+  for (const lang of ['fr', 'en']) {
+    const html = await readFile(path.join(out, lang, 'index.html'), 'utf8');
+    const sources = [...html.matchAll(/data-latex="([^"]*)"/g)].map((m) => m[1].replace(/&#(\d+);/g, (_, c) => String.fromCharCode(c)));
+    assert.deepEqual(sources.sort(), nodes.map((n) => n.statement[lang]).sort());
+  }
 });

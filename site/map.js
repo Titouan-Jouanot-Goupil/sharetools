@@ -117,16 +117,28 @@
     });
   }
   addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape' || !reading) return;
-    const button = document.querySelector(`[id="${reading.id}"] .show-rests`);
-    stopReading();
-    show();
-    button?.focus({ preventScroll: true });
+    if (e.key !== 'Escape') return;
+    if (reading) {
+      const button = document.querySelector(`[id="${reading.id}"] .show-rests`);
+      stopReading();
+      show();
+      button?.focus({ preventScroll: true });
+    } else if (location.hash) {
+      stopReading();
+      history.pushState(null, '', location.pathname + location.search);
+      show();
+    }
   });
   $('close').addEventListener('click', () => { stopReading(); history.pushState(null, '', location.pathname + location.search); show(); });
   $('search').addEventListener('input', filter);
   $('area').addEventListener('change', filter);
   $('tool').addEventListener('change', filter);
+  $('reset').addEventListener('click', () => {
+    $('search').value = '';
+    $('area').value = '';
+    $('tool').value = '';
+    filter();
+  });
   document.querySelector('.filters').addEventListener('submit', (e) => {
     e.preventDefault();
     const first = items.find((li) => !li.hidden);

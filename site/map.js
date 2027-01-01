@@ -117,11 +117,17 @@
     });
   }
   addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape' || !reading) return;
-    const button = document.querySelector(`[id="${reading.id}"] .show-rests`);
-    stopReading();
-    show();
-    button?.focus({ preventScroll: true });
+    if (e.key !== 'Escape') return;
+    if (reading) {
+      const button = document.querySelector(`[id="${reading.id}"] .show-rests`);
+      stopReading();
+      show();
+      button?.focus({ preventScroll: true });
+    } else if (location.hash) {
+      stopReading();
+      history.pushState(null, '', location.pathname + location.search);
+      show();
+    }
   });
   $('close').addEventListener('click', () => { stopReading(); history.pushState(null, '', location.pathname + location.search); show(); });
   $('search').addEventListener('input', filter);

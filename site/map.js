@@ -133,6 +133,12 @@
   $('search').addEventListener('input', filter);
   $('area').addEventListener('change', filter);
   $('tool').addEventListener('change', filter);
+  $('reset').addEventListener('click', () => {
+    $('search').value = '';
+    $('area').value = '';
+    $('tool').value = '';
+    filter();
+  });
   document.querySelector('.filters').addEventListener('submit', (e) => {
     e.preventDefault();
     const first = items.find((li) => !li.hidden);

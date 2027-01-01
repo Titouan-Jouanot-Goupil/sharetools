@@ -93,6 +93,7 @@ export function mapPage(graph, lang, features = {}) {
 <label>${esc(t.search)}<input type="search" id="search" autocomplete="off"></label>
 <label>${esc(t.area)}<select id="area">${options(Object.entries(t.areas))}</select></label>
 <label>${esc(t.tool)}<select id="tool">${options(graph.tools.map((x) => [x.id, plain(x.name[lang])]).sort(byName))}</select></label>
+<button type="button" id="reset">${esc(t.reset)}</button>
 </form>
 <div class="stage">
 <div class="map-box"><div id="map" role="img" aria-label="${esc(t.mapLabel)}"></div><button type="button" id="fit">${esc(t.fit)}</button></div>

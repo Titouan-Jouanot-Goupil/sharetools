@@ -29,6 +29,16 @@ test('the pages exist, with every result and tool', () => {
   }
 });
 
+test('map filters have localized reset buttons', () => {
+  for (const [lang, label] of [['fr', TEXTS.fr.reset], ['en', TEXTS.en.reset]]) {
+    const html = pages[`${lang}/index.html`];
+    assert.match(html, new RegExp(`<button type="button" id="reset">${label}</button>`));
+    assert.match(html, /id="search"/);
+    assert.match(html, /id="area"/);
+    assert.match(html, /id="tool"/);
+  }
+});
+
 test('every page has a localized skip link to its main content', () => {
   for (const [page, html] of Object.entries(pages)) {
     assert.match(html, /<a class="skip-link" href="#main-content">[^<]+<\/a>/, page);

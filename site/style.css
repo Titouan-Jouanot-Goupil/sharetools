@@ -22,6 +22,7 @@ button { cursor: pointer; }
 .filters { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin: .8rem 0; }
 .filters label { display: grid; flex: 1 1 13rem; max-width: 22rem; font-size: .92rem; color: var(--muted); }
 .filters input, .filters select { width: 100%; font-size: 1rem; color: var(--text); }
+.filters > button { align-self: end; }
 .map-box { position: relative; display: none; }
 .js .map-box { display: block; }
 #map { position: relative; height: 70vh; min-height: 22rem; border: 1px solid var(--line); overflow: hidden; }

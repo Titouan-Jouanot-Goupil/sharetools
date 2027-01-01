@@ -3,7 +3,7 @@ export const TEXTS = {
   fr: {
     name: 'ShareTools', tagline: 'La carte des mathématiques, avec les outils et les astuces des preuves',
     skipLink: 'Aller au contenu principal',
-    map: 'Carte', tools: 'Outils et astuces', other: 'English', search: 'Chercher un résultat', area: 'Domaine', tool: 'Outil ou astuce', all: 'Tous',
+    map: 'Carte', tools: 'Outils et astuces', other: 'English', search: 'Chercher un résultat', area: 'Domaine', tool: 'Outil ou astuce', all: 'Tous', reset: 'Tout réinitialiser',
     help: 'Les résultats de base sont en haut. Une flèche va d’un résultat à ceux qui s’en servent. Touchez un résultat pour voir sa fiche et les astuces de sa preuve.',
     results: 'Tous les résultats', close: 'Fermer', fit: 'Voir toute la carte', none: 'Aucun résultat ne correspond.', legend: 'Couleurs',
     statement: 'Énoncé', idea: 'Idée de la preuve', belief: 'Où en est-on ?', rests: 'S’appuie sur', leads: 'Sert à démontrer', sources: 'Sources', nothing: 'Rien d’autre dans cette carte.',
@@ -45,7 +45,7 @@ export const TEXTS = {
   en: {
     name: 'ShareTools', tagline: 'The map of mathematics, with the tools and tricks of the proofs',
     skipLink: 'Skip to main content',
-    map: 'Map', tools: 'Tools and tricks', other: 'Français', search: 'Find a result', area: 'Area', tool: 'Tool or trick', all: 'All',
+    map: 'Map', tools: 'Tools and tricks', other: 'Français', search: 'Find a result', area: 'Area', tool: 'Tool or trick', all: 'All', reset: 'Reset filters',
     help: 'The basic results are at the top. An arrow goes from a result to those that use it. Tap a result to see its page and the tricks of its proof.',
     results: 'All results', close: 'Close', fit: 'See the whole map', none: 'No result matches.', legend: 'Colours',
     statement: 'Statement', idea: 'Idea of the proof', belief: 'Where does it stand?', rests: 'Rests on', leads: 'Helps to prove', sources: 'Sources', nothing: 'Nothing else in this map.',

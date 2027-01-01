@@ -2,6 +2,7 @@
 export const TEXTS = {
   fr: {
     name: 'ShareTools', tagline: 'La carte des mathématiques, avec les outils et les astuces des preuves',
+    skipLink: 'Aller au contenu principal',
     map: 'Carte', tools: 'Outils et astuces', other: 'English', search: 'Chercher un résultat', area: 'Domaine', tool: 'Outil ou astuce', all: 'Tous',
     help: 'Les résultats de base sont en haut. Une flèche va d’un résultat à ceux qui s’en servent. Touchez un résultat pour voir sa fiche et les astuces de sa preuve.',
     results: 'Tous les résultats', close: 'Fermer', fit: 'Voir toute la carte', none: 'Aucun résultat ne correspond.', legend: 'Couleurs',
@@ -43,6 +44,7 @@ export const TEXTS = {
   },
   en: {
     name: 'ShareTools', tagline: 'The map of mathematics, with the tools and tricks of the proofs',
+    skipLink: 'Skip to main content',
     map: 'Map', tools: 'Tools and tricks', other: 'Français', search: 'Find a result', area: 'Area', tool: 'Tool or trick', all: 'All',
     help: 'The basic results are at the top. An arrow goes from a result to those that use it. Tap a result to see its page and the tricks of its proof.',
     results: 'All results', close: 'Close', fit: 'See the whole map', none: 'No result matches.', legend: 'Colours',

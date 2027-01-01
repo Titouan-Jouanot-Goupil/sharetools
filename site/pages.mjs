@@ -28,11 +28,12 @@ function layout({ lang, page, title, body, scripts = [], features = {} }) {
 ${scripts.map((s) => `<script src="../assets/${s}" defer></script>`).join('\n')}
 </head>
 <body>
+<a class="skip-link" href="#main-content">${esc(t.skipLink)}</a>
 <header class="top">
 <a class="brand" href="index.html">${esc(t.name)}</a>
 <nav><a href="index.html"${current('index.html')}>${esc(t.map)}</a><a href="tools.html"${current('tools.html')}>${esc(t.tools)}</a>${features.contributions ? `<a href="contributions.html"${current('contributions.html')}>${esc(t.contributions)}</a><a href="contribute.html"${current('contribute.html')}>${esc(t.contribute)}</a>` : ''}<a href="../${other}/${page}" lang="${other}" hreflang="${other}" data-keep-hash>${esc(t.other)}</a></nav>
 </header>
-<main>
+<main id="main-content">
 ${body}
 </main>
 <footer class="licence"><a href="${t.licenceUrl}" rel="license">${esc(t.licence)}</a></footer>
@@ -194,7 +195,7 @@ export const startPage = () => `<!doctype html>
 <html lang="fr">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ShareTools</title>
 <link rel="stylesheet" href="assets/style.css"><script src="assets/start.js" defer></script></head>
-<body><main><h1>ShareTools</h1><p>${esc(TEXTS.fr.choose)} · <span lang="en">${esc(TEXTS.en.choose)}</span></p>
+<body><a class="skip-link" href="#main-content">${esc(TEXTS.fr.skipLink)}</a><main id="main-content"><h1>ShareTools</h1><p>${esc(TEXTS.fr.choose)} · <span lang="en">${esc(TEXTS.en.choose)}</span></p>
 <ul class="index"><li><a class="tool" href="fr/index.html" lang="fr">Français</a></li><li><a class="tool" href="en/index.html" lang="en">English</a></li></ul></main></body>
 </html>
 `;
